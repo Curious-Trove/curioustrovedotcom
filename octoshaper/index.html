@@ -8,10 +8,10 @@
   <meta name="theme-color" content="#f8f6fd" />
 
   <!-- Primary Meta Tags -->
-  <title>OctoShaper Studio - Procedural 3D as a Graph or as Code</title>
-  <meta name="title" content="OctoShaper Studio - Procedural 3D as a Graph or as Code" />
-  <meta name="description" content="Build procedural 3D models as a node graph or as code, free in your browser. OctoShaper Studio Pro adds the desktop app and integrations for Unity, Godot, web games and any engine." />
-  <meta name="keywords" content="procedural generation, procedural 3D, node graph, Unity, Godot, WebGL, glTF, game development, octoshaper, octoshaper studio, octolang" />
+  <title>OctoShaper Studio: Procedural 3D Models for Unity, Godot and the Web</title>
+  <meta name="title" content="OctoShaper Studio: Procedural 3D Models for Unity, Godot and the Web" />
+  <meta name="description" content="Build 3D models for games step by step, as a node graph or as code, and change them with sliders. Free in your browser; Pro adds Unity, Godot, web and C integrations." />
+  <meta name="keywords" content="procedural generation, procedural 3D, procedural modeling, node graph, 3D modeling for games, game assets, Unity, Godot, WebGL, glTF, game development, octoshaper, octoshaper studio, octolang" />
   <meta name="author" content="Curious Trove" />
   <meta name="robots" content="index, follow" />
 
@@ -19,10 +19,18 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Curious Trove" />
   <meta property="og:url" content="https://curioustrove.com/octoshaper/" />
-  <meta property="og:title" content="OctoShaper Studio - Procedural 3D as a Graph or as Code" />
-  <meta property="og:description" content="Free in your browser. Pro adds the desktop app and integrations for Unity, Godot, web games and any engine." />
-  <meta property="og:image" content="https://curioustrove.com/res/octoshaper-studio/studio.jpg" />
+  <meta property="og:title" content="OctoShaper Studio: Procedural 3D Models for Unity, Godot and the Web" />
+  <meta property="og:description" content="Build 3D models for games step by step, as a node graph or as code, and change them with sliders. Free in your browser; Pro adds Unity, Godot, web and C integrations." />
+  <meta property="og:image" content="https://curioustrove.com/res/octoshaper-studio/og-studio.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="OctoShaper Studio with the Village sample: its code, its node graph and the village in 3D" />
+  <meta property="og:video" content="https://curioustrove.com/res/octoshaper-studio/hero-village.mp4" />
+  <meta property="og:video:type" content="video/mp4" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OctoShaper Studio: Procedural 3D Models for Unity, Godot and the Web" />
+  <meta name="twitter:description" content="Build 3D models for games step by step, as a node graph or as code, and change them with sliders. Free in your browser; Pro adds Unity, Godot, web and C integrations." />
+  <meta name="twitter:image" content="https://curioustrove.com/res/octoshaper-studio/og-studio.jpg" />
 
   <link rel="canonical" href="https://curioustrove.com/octoshaper/" />
   <link rel="icon" type="image/svg+xml" href="../res/octoshaper-logo-outline.svg" />
@@ -33,7 +41,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" />
   <link rel="stylesheet" href="../css/site.css" />
-  <link rel="preload" as="image" href="../res/octoshaper-studio/studio.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="../res/octoshaper-studio/hero-village.jpg" fetchpriority="high" />
   <script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('ct-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.setAttribute('data-theme',t)})();</script>
 
   <script type="application/ld+json">
@@ -44,9 +52,12 @@
         "@type": "SoftwareApplication",
         "@id": "https://curioustrove.com/octoshaper/#software",
         "name": "OctoShaper Studio",
-        "description": "Procedural 3D modelling as a node graph or as code, in the browser or as a desktop app, with integrations for Unity, Godot, web games and a C API.",
+        "description": "Build procedural 3D models for games step by step, as a node graph or as code, and change them with sliders. Free in the browser; Pro adds a desktop app and integrations for Unity, Godot, web games and a C API.",
         "url": "https://curioustrove.com/octoshaper/",
-        "image": "https://curioustrove.com/res/octoshaper-studio/studio.jpg",
+        "image": "https://curioustrove.com/res/octoshaper-studio/og-studio.jpg",
+        "screenshot": "https://curioustrove.com/res/octoshaper-studio/hero-village.jpg",
+        "softwareVersion": "1.0.0",
+        "isAccessibleForFree": true,
         "applicationCategory": "DeveloperApplication",
         "applicationSubCategory": "Procedural 3D modelling",
         "operatingSystem": "Web browser, macOS, Windows",
@@ -65,6 +76,93 @@
           "Live link between the desktop app and engine editors",
           "AI agents can build models through the desktop app"
         ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://curioustrove.com/octoshaper/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the web studio really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Everything it does is free, and what you make and export is yours to use for anything, commercially too, with no watermark. Pro is for using your files inside an engine, the desktop app, the live link and the AI bridge."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need Pro to ship a game?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only if your game uses the engine integrations, to import .octo files or make them at runtime. Then it's royalty-free: ship as many games as you like on any platform, and your players need nothing. If you export glTF models from the free studio, you need nothing at all."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it a subscription? What about updates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No subscription. You pay once and Pro is yours for good, with every 1.x update. A future version 2 may be a paid upgrade, and your version 1 keeps working."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "I'm buying for a team.",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pro is priced per person, for all of their own computers: choose how many at checkout, one for each person in your team who uses it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Pro have license keys or call home?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. There are no license keys and nothing to activate. Buying gives you a personal download page with every release; the software itself never checks anything, and your games never call home."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "I lost my download link.",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open your download page: in the browser you bought with it shows your files straight away, and anywhere else \"Email me my link\" sends your link again. If you bought with an email you can't reach any more, write to contact@curioustrove.com."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the source code included?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pro includes the source of the integrations (C#, GDScript and their C bindings). The source of OctoShaper core, the C library inside them, is free on request, for example to build for a game console."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes: if Pro doesn't work for you, ask within 14 days of your purchase."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What about OctoShaper Classic?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "OctoShaper Classic is the original OctoShaper for Unity. It keeps working and its page and documentation stay online, but new work goes into OctoShaper Studio, and Classic owners get Studio Pro for free."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "VideoObject",
+        "name": "The Village sample in OctoShaper Studio",
+        "description": "The real studio with the Village sample: changing the lots, lot and seed sliders rebuilds the village.",
+        "thumbnailUrl": "https://curioustrove.com/res/octoshaper-studio/hero-village.jpg",
+        "contentUrl": "https://curioustrove.com/res/octoshaper-studio/hero-village.mp4",
+        "uploadDate": "2026-11-26",
+        "duration": "PT12S"
       }
     ]
   }
@@ -118,173 +216,216 @@
 
   <main id="main">
     <!-- BEGIN: Hero -->
-    <section class="ct-hero ct-canvas ct-studio-hero" aria-labelledby="studio-headline">
-      <div class="ct-container">
-        <div class="ct-studio-hero__copy">
+    <section class="ct-hero ct-canvas os-hero" aria-labelledby="studio-headline">
+      <div class="ct-container os-hero__grid">
+        <div class="os-hero__copy">
           <div class="ct-lockup">
-            <img class="ct-lockup__mascot" src="../res/octoshaper-logo.svg" alt="OctoShaper mascot: a purple octopus inside a gear" width="80" height="80"/>
+            <img class="ct-lockup__mascot" src="../res/octoshaper-logo.svg" alt="OctoShaper mascot: a purple octopus inside a gear" width="64" height="64"/>
             <div>
               <div class="ct-lockup__name">Octo<span>Shaper</span> Studio</div>
               <span class="ct-lockup__meta">by Curious Trove</span>
             </div>
           </div>
-          <h1 id="studio-headline" class="ct-display">Procedural 3D you can draw as a graph or write as code.</h1>
-          <p class="ct-lede">Build towers, villages, forests and props from a few nodes, drag a slider and watch them rebuild. Free in your browser, and in Unity, Godot or your own engine with Pro, at edit time and in your running game.</p>
-          <div class="ct-perks">
-            <span class="ct-chip"><span class="ct-chip__dot"></span>Free in your browser</span>
-            <span class="ct-chip"><span class="ct-chip__dot"></span>Unity · Godot · Web · C</span>
-            <span class="ct-chip"><span class="ct-chip__dot"></span>Royalty-free runtime</span>
-          </div>
+          <h1 id="studio-headline" class="ct-display os-hero__title">Build 3D models step by step, then change them with a slider.</h1>
+          <p class="ct-lede">Lay out a grid, raise some houses, put roofs on them, scatter a few trees. Each step is a node, any number can be a slider, and when you move it the whole model is made again.</p>
           <div class="ct-studio-hero__actions">
             <a href="studio/index.html" class="ct-btn ct-btn--primary" data-umami-event="Studio Link Click" data-umami-event-location="product-hero">Open the studio, free <span class="ct-btn__arrow" aria-hidden="true">→</span></a>
-            <a href="#pricing" class="ct-btn ct-btn--ghost" data-umami-event="Pricing Link Click" data-umami-event-location="product-hero">Get Pro, $60</a>
+            <a href="#pro" class="ct-btn ct-btn--ghost" data-umami-event="Pro Section Link Click" data-umami-event-location="product-hero">Pro for Unity &amp; Godot</a>
           </div>
-          <p class="ct-studio__note">No install, no account. What you export is yours.</p>
+          <p class="ct-studio__note">Runs in your browser. No install, no account, and what you export is yours.</p>
         </div>
-        <figure class="ct-studio-hero__shot">
+        <figure class="os-window os-hero__window">
           <div class="ct-window__bar" aria-hidden="true"><i></i><i></i><i></i><span class="ct-window__title">village.octo — OctoShaper Studio</span></div>
-          <img src="../res/octoshaper-studio/studio.jpg" alt="OctoShaper Studio with a village: its code on the left, the same file as a node graph with a preview in every node in the middle, and the village in 3D on the right, with sliders for its params" width="1920" height="1069" fetchpriority="high"/>
+          <video class="os-video" src="../res/octoshaper-studio/hero-village.mp4" poster="../res/octoshaper-studio/hero-village.jpg" width="1650" height="1050" autoplay muted loop playsinline preload="auto" aria-label="The village sample in OctoShaper Studio: its code, its node graph, and the village in 3D. The lots, lot and seed sliders change, and the village is made again each time."></video>
+          <figcaption class="os-hero__caption"><span class="os-live-dot" aria-hidden="true"></span>The real studio, with the Village sample. Nothing here is sped up.</figcaption>
         </figure>
       </div>
     </section>
     <!-- END: Hero -->
 
-    <!-- BEGIN: Three views -->
-    <section class="ct-section" aria-labelledby="views-title">
+    <!-- BEGIN: How it works -->
+    <section class="ct-section os-section" aria-labelledby="tour-title">
       <div class="ct-container">
-        <div class="ct-section-head" data-reveal>
-          <span class="ct-eyebrow">How it works</span>
-          <h2 id="views-title" class="ct-h2">One file, <span class="ct-squiggle">three views</span>.</h2>
-          <p class="ct-lede">Every model is a short text file in OctoLang. The studio shows it as a node graph, as code and in 3D, and keeps them in step: edit any of them and the others follow.</p>
-        </div>
-        <div class="ct-values" data-reveal-stagger>
-          <article class="ct-card ct-value" data-reveal>
-            <span class="ct-tag ct-tag--purple">Graph</span>
-            <h3 class="ct-h3">Wire nodes, see every step.</h3>
-            <p class="ct-body">Each node shows a live preview of what it makes, so you see where a shape comes from. Params become sliders, and tools let you drag heights, draw paths and paint right in the 3D view.</p>
-          </article>
-          <article class="ct-card ct-value" data-reveal>
-            <span class="ct-tag ct-tag--mint">Code</span>
-            <h3 class="ct-h3">Or just type it.</h3>
-            <p class="ct-body">One line per node: <code>houses = extrude(plots, height: rand(3, 9))</code>. Plain text is easy to diff, to keep in version control, and for AI agents to read and write.</p>
-          </article>
-          <article class="ct-card ct-value" data-reveal>
-            <span class="ct-tag ct-tag--sun">Look</span>
-            <h3 class="ct-h3">Textures and paint, built in.</h3>
-            <p class="ct-body">Noise, patterns, gradients and wear make the textures in the same graph, and you can paint over any of them by hand. Seven ready looks, from toon to glass, preview exactly as engines draw them.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-    <!-- END: Three views -->
-
-    <!-- BEGIN: Showcase -->
-    <section class="ct-section ct-section--tight" aria-labelledby="made-title">
-      <div class="ct-container">
-        <div class="ct-section-head" data-reveal>
-          <span class="ct-eyebrow">Made in the studio</span>
-          <h2 id="made-title" class="ct-h2">Small files, whole scenes.</h2>
-        </div>
-        <div class="ct-duo" data-reveal-stagger>
-          <figure class="ct-card ct-shot" data-reveal>
-            <img src="../res/octoshaper-studio/diorama.png" alt="A small grassy diorama with mossy stone pillars and a pond, built and painted by hand" width="1600" height="900" loading="lazy"/>
-            <figcaption class="ct-body">A diorama built block by block with a stamp tool, with hand-painted tiles.</figcaption>
-          </figure>
-          <figure class="ct-card ct-shot" data-reveal>
-            <img src="../res/octoshaper-studio/overgrown.png" alt="Overgrown ruins with ivy climbing the walls and moss in the cracks" width="1600" height="900" loading="lazy"/>
-            <figcaption class="ct-body">Ruins where ivy grows up the walls and moss fills the gaps, all from params.</figcaption>
+        <div class="os-tour" data-os-tour data-reveal>
+          <div class="os-tour__side">
+          <div class="os-head">
+            <span class="ct-eyebrow">How it works</span>
+            <h2 id="tour-title" class="ct-h2">Here's what making something looks like.</h2>
+          </div>
+          <ol class="os-tour__steps" role="tablist" aria-label="Ways to work in the studio">
+            <li><button type="button" role="tab" class="os-tour__step is-active" aria-selected="true" data-src="../res/octoshaper-studio/tour-graph.mp4" data-poster="../res/octoshaper-studio/tour-graph.jpg" data-label="village.octo — the graph and the 3D view">
+              <b>Follow the graph</b>
+              <span>Every node does one small thing and shows what it made. Click one and the 3D view shows you that step.</span>
+              <i class="os-tour__bar" aria-hidden="true"></i>
+            </button></li>
+            <li><button type="button" role="tab" class="os-tour__step" aria-selected="false" data-src="../res/octoshaper-studio/tour-code.mp4" data-poster="../res/octoshaper-studio/tour-code.jpg" data-label="town.octo — typing it as code">
+              <b>Or type it</b>
+              <span>The same file is plain text, one line per node. The model follows as you type.</span>
+              <i class="os-tour__bar" aria-hidden="true"></i>
+            </button></li>
+            <li><button type="button" role="tab" class="os-tour__step" aria-selected="false" data-src="../res/octoshaper-studio/tour-images.mp4" data-poster="../res/octoshaper-studio/tour-images.jpg" data-label="island.octo — an image shapes the land">
+              <b>Make the images too</b>
+              <span>Noise, bricks and gradients are nodes as well. Here one grey image shapes the whole island.</span>
+              <i class="os-tour__bar" aria-hidden="true"></i>
+            </button></li>
+            <li><button type="button" role="tab" class="os-tour__step" aria-selected="false" data-src="../res/octoshaper-studio/tour-stamp.mp4" data-poster="../res/octoshaper-studio/tour-stamp.jpg" data-label="diorama.octo — stamping blocks by hand">
+              <b>Add a hand-made touch</b>
+              <span>Tools in the 3D view let you stamp blocks, draw paths, drag points and paint.</span>
+              <i class="os-tour__bar" aria-hidden="true"></i>
+            </button></li>
+          </ol>
+          </div>
+          <figure class="os-window os-tour__window" role="tabpanel">
+            <div class="ct-window__bar" aria-hidden="true"><i></i><i></i><i></i><span class="ct-window__title" data-os-tour-title>village.octo — the graph and the 3D view</span></div>
+            <video class="os-video" src="../res/octoshaper-studio/tour-graph.mp4" poster="../res/octoshaper-studio/tour-graph.jpg" width="1440" height="900" muted playsinline preload="metadata" aria-label="A short clip of the studio for the selected step"></video>
           </figure>
         </div>
       </div>
     </section>
-    <!-- END: Showcase -->
+    <!-- END: How it works -->
 
-    <!-- BEGIN: Engines -->
-    <section class="ct-section ct-section--panel ct-canvas" aria-labelledby="engines-title">
+    <!-- BEGIN: Samples -->
+    <section class="ct-section ct-section--tight os-section" aria-labelledby="samples-title">
       <div class="ct-container">
-        <div class="ct-section-head" data-reveal>
-          <span class="ct-eyebrow">Pro · in your engine</span>
-          <h2 id="engines-title" class="ct-h2">Your files, <span class="ct-squiggle">alive in your game</span>.</h2>
-          <p class="ct-lede">Pro brings the same files into your engine, made the engine's own way: native meshes, materials and instancing, gizmos in the editor, and params you can change from code while the game runs.</p>
+        <div class="os-head os-head--row" data-reveal>
+          <div>
+            <span class="ct-eyebrow">Samples</span>
+            <h2 id="samples-title" class="ct-h2">All of these come with the studio.</h2>
+          </div>
+          <p class="ct-lede">Open one, change a number or a line, and make it yours. Each is a single small file.</p>
         </div>
-
-        <article class="ct-spot" data-reveal>
-          <div class="ct-spot__media ct-media"><img src="../res/octoshaper-studio/unity-castle.jpg" alt="A castle with round towers and red roofs, made from an OctoShaper Studio file in Unity" width="1280" height="800" loading="lazy"/></div>
-          <div class="ct-spot__body">
-            <h3 class="ct-h2 ct-h2--card">Import it, or make it at runtime.</h3>
-            <ul class="ct-bullets">
-              <li><span>Drop a <code>.octo</code> file in your project and it imports as native meshes and materials, like a model</span></li>
-              <li>Or let an OctoShape component make it in the editor and the game, and set its params from code or an animation</li>
-              <li>Only what changed is made again, on a worker thread if you want: param-driven animation is fast</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="ct-spot ct-spot--flip" data-reveal>
-          <div class="ct-spot__media ct-media"><img src="../res/octoshaper-studio/godot-tools.jpg" alt="A path drawn with points in the Godot editor, with Godot's own move gizmo on one of them" width="1280" height="937" loading="lazy"/></div>
-          <div class="ct-spot__body">
-            <h3 class="ct-h2 ct-h2--card">Edit with the engine's own tools.</h3>
-            <ul class="ct-bullets">
-              <li>The file's tools work in the engine's 3D view: Godot gizmos, Unity editor tools, snapping included</li>
-              <li>Curve params are engine curves, and your own materials can replace any of the file's</li>
-              <li>Live link: edit in the desktop studio and the engine follows as you type, even in a running game</li>
-            </ul>
-          </div>
-        </article>
-
-        <div class="ct-engines" data-reveal-stagger>
-          <article class="ct-card ct-engine-card" data-reveal>
-            <h3 class="ct-h3">Unity</h3>
-            <p class="ct-body">Unity 6 (6000.3 LTS and newer), URP. A Package Manager package.</p>
-          </article>
-          <article class="ct-card ct-engine-card" data-reveal>
-            <h3 class="ct-h3">Godot</h3>
-            <p class="ct-body">Godot 4.4 and newer. An addon with a GDExtension; no C# needed.</p>
-          </article>
-          <article class="ct-card ct-engine-card" data-reveal>
-            <h3 class="ct-h3">Web games</h3>
-            <p class="ct-body">A WebAssembly core and an ES module, with a small WebGL2 renderer, or your own.</p>
-          </article>
-          <article class="ct-card ct-engine-card" data-reveal>
-            <h3 class="ct-h3">Any engine</h3>
-            <p class="ct-body">A documented C API and a prebuilt core: one header, no dependencies.</p>
-          </article>
+        <div class="os-samples" data-reveal-stagger>
+          <figure class="os-sample" data-reveal>
+            <video class="os-video" src="../res/octoshaper-studio/turn-castle.mp4" poster="../res/octoshaper-studio/turn-castle.jpg" width="720" height="540" muted loop playsinline preload="none" aria-label="The Castle sample, turning"></video>
+            <figcaption><b>Castle</b> Towers on a ring and a wall from an outline</figcaption>
+          </figure>
+          <figure class="os-sample" data-reveal>
+            <video class="os-video" src="../res/octoshaper-studio/turn-tree.mp4" poster="../res/octoshaper-studio/turn-tree.jpg" width="720" height="540" muted loop playsinline preload="none" aria-label="The Tree sample, turning"></video>
+            <figcaption><b>Tree</b> Branches that split as they grow</figcaption>
+          </figure>
+          <figure class="os-sample" data-reveal>
+            <video class="os-video" src="../res/octoshaper-studio/turn-lighthouse.mp4" poster="../res/octoshaper-studio/turn-lighthouse.jpg" width="720" height="540" muted loop playsinline preload="none" aria-label="The Lighthouse sample, turning"></video>
+            <figcaption><b>Lighthouse</b> Textures with no unwrapping, a glowing lamp</figcaption>
+          </figure>
+          <figure class="os-sample" data-reveal>
+            <video class="os-video" src="../res/octoshaper-studio/turn-market.mp4" poster="../res/octoshaper-studio/turn-market.jpg" width="720" height="540" muted loop playsinline preload="none" aria-label="The Night market sample, turning"></video>
+            <figcaption><b>Night market</b> Words as images and toon materials</figcaption>
+          </figure>
+          <figure class="os-sample" data-reveal>
+            <video class="os-video" src="../res/octoshaper-studio/turn-diorama.mp4" poster="../res/octoshaper-studio/turn-diorama.jpg" width="720" height="540" muted loop playsinline preload="none" aria-label="The Diorama sample, turning"></video>
+            <figcaption><b>Diorama</b> Stamped by hand, tiles painted pixel by pixel</figcaption>
+          </figure>
+          <figure class="os-sample" data-reveal>
+            <video class="os-video" src="../res/octoshaper-studio/turn-terrace.mp4" poster="../res/octoshaper-studio/turn-terrace.jpg" width="720" height="540" muted loop playsinline preload="none" aria-label="The Terrace sample, turning"></video>
+            <figcaption><b>Terrace</b> Pieces from other files, lamps placed with a brush</figcaption>
+          </figure>
+          <figure class="os-sample" data-reveal>
+            <video class="os-video" src="../res/octoshaper-studio/turn-forest.mp4" poster="../res/octoshaper-studio/turn-forest.jpg" width="720" height="540" muted loop playsinline preload="none" aria-label="The Forest sample, turning"></video>
+            <figcaption><b>Forest</b> One pine copied onto hundreds of points</figcaption>
+          </figure>
+          <figure class="os-sample" data-reveal>
+            <video class="os-video" src="../res/octoshaper-studio/turn-tower.mp4" poster="../res/octoshaper-studio/turn-tower.jpg" width="720" height="540" muted loop playsinline preload="none" aria-label="The Tower sample, turning"></video>
+            <figcaption><b>Tower</b> A twisting glass tower with worn concrete</figcaption>
+          </figure>
         </div>
       </div>
     </section>
-    <!-- END: Engines -->
+    <!-- END: Samples -->
 
-    <!-- BEGIN: Desktop and AI -->
-    <section class="ct-section" aria-labelledby="desktop-title">
+    <!-- BEGIN: Pro -->
+    <section id="pro" class="ct-section ct-section--panel ct-canvas os-section" aria-labelledby="pro-title">
       <div class="ct-container">
-        <div class="ct-section-head" data-reveal>
-          <span class="ct-eyebrow">Pro · on your desk</span>
-          <h2 id="desktop-title" class="ct-h2">The desktop app, and agents that build with you.</h2>
+        <div class="os-head os-head--row" data-reveal>
+          <div>
+            <span class="ct-eyebrow">OctoShaper Studio Pro</span>
+            <h2 id="pro-title" class="ct-h2">Then put it in your game.</h2>
+          </div>
+          <p class="ct-lede">Pro is the desktop app and the plugins for Unity, Godot, the web and C. Your <code>.octo</code> files go into your project as they are, and stay editable there.</p>
         </div>
-        <div class="ct-values" data-reveal-stagger>
-          <article class="ct-card ct-value" data-reveal>
-            <h3 class="ct-h3">The same studio, native.</h3>
-            <p class="ct-body">For macOS and Windows: real files and folders, projects with a file panel, a native menu bar, and the core running natively.</p>
+
+        <article class="os-engines" data-os-engines data-reveal>
+          <div class="os-engines__media">
+            <div class="os-engines__tabs" role="tablist" aria-label="Engines">
+              <button type="button" role="tab" class="is-active" aria-selected="true" data-engine="unity">Unity</button>
+              <button type="button" role="tab" aria-selected="false" data-engine="godot">Godot</button>
+            </div>
+            <div class="os-engines__stage">
+              <img class="is-active" data-engine="unity" src="../res/octoshaper-studio/unity-village.jpg" alt="The village sample in Unity, made from the same .octo file" width="1280" height="800" loading="lazy"/>
+              <img data-engine="godot" src="../res/octoshaper-studio/godot-village.jpg" alt="The village sample in Godot, made from the same .octo file" width="1152" height="648" loading="lazy"/>
+            </div>
+            <pre class="os-code" aria-live="off"><code class="is-active" data-engine="unity"><span class="c">// C#: any param, any time, even while the game runs</span>
+GetComponent&lt;OctoShape&gt;().SetParam(<span class="s">"lots"</span>, <span class="n">9</span>);</code><code data-engine="godot"><span class="c"># GDScript: the addon is a GDExtension, no C# needed</span>
+$Village.set_param(<span class="s">"lots"</span>, <span class="n">9</span>)</code></pre>
+          </div>
+          <div class="os-engines__body">
+            <h3 class="ct-h3">The same village, in your engine.</h3>
+            <p class="ct-body">Drop the <code>.octo</code> file in your project. It imports like a model, as the engine's own meshes and materials. Or let an OctoShape component make it in the editor and in your game, and change its params from code or an animation.</p>
+            <ul class="os-facts">
+              <li><b>Unity 6</b> 6000.3 LTS and newer, URP</li>
+              <li><b>Godot</b> 4.4 and newer</li>
+              <li><b>Web games</b> WebAssembly and a small WebGL2 renderer</li>
+              <li><b>Any engine</b> a documented C API</li>
+            </ul>
+            <p class="ct-studio__note">Royalty-free in every game you ship, and the source of the integrations is included.</p>
+          </div>
+        </article>
+
+        <div class="os-pro-grid" data-reveal-stagger>
+          <article class="ct-card os-pro-card" data-reveal>
+            <div class="os-link" data-os-link aria-hidden="true">
+              <div class="os-link__win">
+                <span class="os-link__name">OctoShaper Studio Pro</span>
+                <span class="os-link__row">lots <i class="os-link__track"><i class="os-link__thumb"></i></i> <b data-os-link-value>6</b></span>
+                <span class="os-link__code">param lots = <b data-os-link-value>6</b></span>
+              </div>
+              <div class="os-link__wire"><i></i><i></i><i></i></div>
+              <div class="os-link__win os-link__win--engine">
+                <span class="os-link__name">Your engine</span>
+                <span class="os-link__town" data-os-link-town></span>
+              </div>
+            </div>
+            <div class="os-pro-card__body">
+              <h3 class="ct-h3">Live link</h3>
+              <p class="ct-body">Edit in the desktop app and the Unity or Godot editor follows as you type, even while your game runs. Move a point in the engine and it comes back to the app as an edit.</p>
+            </div>
           </article>
-          <article class="ct-card ct-value" data-reveal>
-            <h3 class="ct-h3">Live link.</h3>
-            <p class="ct-body">Unity and Godot editors, and your game while it runs, follow the files you edit in the app. Move a point in the engine and it comes back as an edit.</p>
+          <article class="ct-card os-pro-card" data-reveal>
+            <div class="os-pro-card__media"><img src="../res/octoshaper-studio/godot-tools.jpg" alt="A path drawn with points in the Godot editor, with Godot's own move gizmo on one of them" width="1280" height="937" loading="lazy"/></div>
+            <div class="os-pro-card__body">
+              <h3 class="ct-h3">The engine's own tools</h3>
+              <p class="ct-body">Points, paths and bounds get Godot gizmos and Unity editor tools, snapping included. Curves are engine curves, and your materials can replace the file's.</p>
+            </div>
           </article>
-          <article class="ct-card ct-value" data-reveal>
-            <h3 class="ct-h3">AI bridge.</h3>
-            <p class="ct-body">The app serves MCP to an agent on your computer, such as Claude Code. It edits the open file in front of you, and every change is one undo away.</p>
+          <article class="ct-card os-pro-card" data-reveal>
+            <div class="os-chat" data-os-chat aria-hidden="true">
+              <p class="os-chat__you">Make the village bigger, with more trees in the gardens.</p>
+              <div class="os-chat__code">
+                <span class="os-chat__line">param lots = <s>6</s> <b>9</b> in 2..12</span>
+                <span class="os-chat__line">spots = scatter(gardens, count: <s>2</s> <b>4</b>, …)</span>
+              </div>
+              <p class="os-chat__agent">Done: nine by nine lots, up to four trees each. One undo puts it back.</p>
+            </div>
+            <div class="os-pro-card__body">
+              <h3 class="ct-h3">AI bridge</h3>
+              <p class="ct-body">The desktop app talks MCP to an agent on your computer, such as Claude Code. It edits the file open in front of you, and you can undo every change.</p>
+            </div>
           </article>
+        </div>
+
+        <div class="os-desktop" data-reveal>
+          <p><b>The desktop app</b> for macOS and Windows is the same studio with real files and folders, projects, a native menu bar and the core running natively.</p>
+          <a href="#pricing" class="ct-btn ct-btn--primary" data-umami-event="Pricing Link Click" data-umami-event-location="pro-section">Get Pro, $60 once <span class="ct-btn__arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
-    <!-- END: Desktop and AI -->
+    <!-- END: Pro -->
 
     <!-- BEGIN: Pricing -->
-    <section id="pricing" class="ct-section ct-section--panel" aria-labelledby="pricing-title">
-      <div class="ct-container">
+    <section id="pricing" class="ct-section os-section" aria-labelledby="pricing-title">
+      <div class="ct-container os-pricing">
         <div class="ct-section-head" data-reveal>
           <span class="ct-eyebrow">Pricing</span>
-          <h2 id="pricing-title" class="ct-h2">Free to make. <span class="ct-squiggle">Pay once</span> to ship it in your engine.</h2>
+          <h2 id="pricing-title" class="ct-h2">Free in your browser. $60 once for Pro.</h2>
           <p class="ct-lede">No subscription and no account. Pro is yours for good, with every 1.x update.</p>
         </div>
         <div class="ct-pricing" data-reveal-stagger>
@@ -340,7 +481,7 @@
     <!-- END: Classic owners -->
 
     <!-- BEGIN: FAQ -->
-    <section class="ct-section" aria-labelledby="faq-title">
+    <section class="ct-section os-section" aria-labelledby="faq-title">
       <div class="ct-container ct-faq-wrap">
         <div class="ct-section-head" data-reveal>
           <span class="ct-eyebrow">Questions</span>
@@ -348,40 +489,40 @@
         </div>
         <div class="ct-faq" data-reveal>
           <details>
-            <summary>Is the web studio really free?</summary>
+            <summary data-faq>Is the web studio really free?</summary>
             <p>Yes. Everything it does is free, and what you make and export is yours to use for anything, commercially too, with no watermark. Pro is for using your files inside an engine, the desktop app, the live link and the AI bridge.</p>
           </details>
           <details>
-            <summary>Do I need Pro to ship a game?</summary>
+            <summary data-faq>Do I need Pro to ship a game?</summary>
             <p>Only if your game uses the engine integrations, to import <code>.octo</code> files or make them at runtime. Then it's royalty-free: ship as many games as you like on any platform, and your players need nothing. If you export glTF models from the free studio, you need nothing at all.</p>
           </details>
           <details>
-            <summary>Is it a subscription? What about updates?</summary>
+            <summary data-faq>Is it a subscription? What about updates?</summary>
             <p>No subscription. You pay once and Pro is yours for good, with every 1.x update. A future version 2 may be a paid upgrade, and your version 1 keeps working.</p>
           </details>
           <details>
-            <summary>I'm buying for a team.</summary>
+            <summary data-faq>I'm buying for a team.</summary>
             <p>Pro is priced per person, for all of their own computers: choose how many at checkout, one for each person in your team who uses it.</p>
           </details>
           <details>
-            <summary>Does Pro have license keys or call home?</summary>
+            <summary data-faq>Does Pro have license keys or call home?</summary>
             <p>No. There are no license keys and nothing to activate. Buying gives you a personal download page with every release; the software itself never checks anything, and your games never call home.</p>
           </details>
           <details>
-            <summary>I lost my download link.</summary>
-            <p>Open <a class="ct-link" href="pro/index.html">your download page</a>: in the browser you bought with it shows your files straight away, and anywhere else "Email me my link" sends your link again. If you bought with an email you can't reach any more, write to <a class="ct-link" href="mailto:contact@curioustrove.com">contact@curioustrove.com</a>.</p>
+            <summary data-faq>I lost my download link.</summary>
+            <p>Open <a class="ct-link" href="pro/index.html" data-umami-event="My Downloads Click" data-umami-event-location="faq">your download page</a>: in the browser you bought with it shows your files straight away, and anywhere else "Email me my link" sends your link again. If you bought with an email you can't reach any more, write to <a class="ct-link" href="mailto:contact@curioustrove.com">contact@curioustrove.com</a>.</p>
           </details>
           <details>
-            <summary>Is the source code included?</summary>
+            <summary data-faq>Is the source code included?</summary>
             <p>Pro includes the source of the integrations (C#, GDScript and their C bindings). The source of OctoShaper core, the C library inside them, is free on request, for example to build for a game console.</p>
           </details>
           <details>
-            <summary>Can I get a refund?</summary>
+            <summary data-faq>Can I get a refund?</summary>
             <p>Yes: if Pro doesn't work for you, ask within 14 days of your purchase.</p>
           </details>
           <details>
-            <summary>What about OctoShaper Classic?</summary>
-            <p>OctoShaper Classic is the original OctoShaper for Unity. It keeps working and its <a class="ct-link" href="classic/index.html">page and documentation</a> stay online, but new work goes into OctoShaper Studio, and Classic owners get Studio Pro for free.</p>
+            <summary data-faq>What about OctoShaper Classic?</summary>
+            <p>OctoShaper Classic is the original OctoShaper for Unity. It keeps working and its <a class="ct-link" href="classic/index.html" data-umami-event="Classic Link Click" data-umami-event-location="faq">page and documentation</a> stay online, but new work goes into OctoShaper Studio, and Classic owners get Studio Pro for free.</p>
           </details>
         </div>
       </div>
@@ -400,7 +541,7 @@
           </div>
           <div class="ct-studio-hero__actions">
             <a href="studio/index.html" class="ct-btn ct-btn--primary" data-umami-event="Studio Link Click" data-umami-event-location="product-bottom">Open the studio <span class="ct-btn__arrow" aria-hidden="true">→</span></a>
-            <a href="#pricing" class="ct-btn ct-btn--ghost">See Pro</a>
+            <a href="#pricing" class="ct-btn ct-btn--ghost" data-umami-event="Pricing Link Click" data-umami-event-location="product-bottom">See Pro</a>
           </div>
         </div>
       </div>
@@ -459,5 +600,6 @@
 </footer>
 <!-- END: Footer -->
   <script src="../js/site-motion.js" defer></script>
+  <script src="../js/octoshaper-landing.js" defer></script>
 </body>
 </html>
