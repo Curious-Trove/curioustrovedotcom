@@ -1,7 +1,7 @@
 // A small Markdown renderer for the studio's own docs (docs/language.md): headings,
 // paragraphs, lists, tables, code blocks (highlighted as OctoLang), inline code, bold,
 // italics and links. Only for text we ship; it escapes everything it does not know.
-import { CodeView } from './code.js?v=e2bbaab254';
+import { CodeView } from './code.js?v=d3fc32ef92';
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 

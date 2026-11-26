@@ -3,15 +3,15 @@
 // step in their undo and shows at once. Pictures are drawn here, by the same
 // renderer as the 3D view.
 //
-// In the OctoShaper desktop app, the page offers these tools to the app's local
+// In the OctoShaper Studio desktop app, the page offers these tools to the app's local
 // agent server (desktop/src/agent.rs) over Tauri: calls come in on a channel and
 // the answers go back as commands. In a browser (the web edition) there is no
 // agent server and nothing happens.
 
-import { TOOLS, INSTRUCTIONS, toolByName } from './tools.js?v=e2bbaab254';
-import { VARS, PIXEL_VARS, FUNCS, OPS } from './help.js?v=e2bbaab254';
-import { imageMesh } from './document.js?v=e2bbaab254';
-import { camera, viewRay } from './render.js?v=e2bbaab254';
+import { TOOLS, INSTRUCTIONS, toolByName } from './tools.js?v=d3fc32ef92';
+import { VARS, PIXEL_VARS, FUNCS, OPS } from './help.js?v=d3fc32ef92';
+import { imageMesh } from './document.js?v=d3fc32ef92';
+import { camera, viewRay } from './render.js?v=d3fc32ef92';
 
 const MAX_CELLS = 12;
 

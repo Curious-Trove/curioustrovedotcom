@@ -3534,3 +3534,100 @@ a.ct-node-pill:hover {
 .ct-code .at { color: #ffab94; }
 .ct-code .fn { color: #8cc3f5; }
 .ct-code .nu { color: #ffb8a3; }
+
+/* ==========================================================================
+   OctoShaper Studio product page, Pro download page, legal pages
+   ========================================================================== */
+.ct-nav__link--quiet { color: var(--ct-text-mute); }
+
+.ct-classic-note {
+  color: var(--ct-text-soft);
+  font-weight: 700;
+  line-height: 1.7;
+  margin: 0 0 0.6rem;
+}
+.ct-classic-note .ct-tag { margin-right: 0.35rem; }
+
+.ct-studio-hero .ct-container { display: grid; gap: clamp(2rem, 4vw, 3rem); }
+.ct-studio-hero__copy { display: grid; gap: 1.1rem; justify-items: start; max-width: 50rem; }
+.ct-studio-hero__actions { align-items: center; display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.ct-studio-hero__shot {
+  background: var(--ct-surface);
+  border: 2px solid var(--ct-line-strong);
+  border-radius: var(--ct-radius-lg);
+  box-shadow: var(--ct-lip);
+  margin: 0;
+  overflow: hidden;
+}
+.ct-studio-hero__shot img { display: block; height: auto; width: 100%; }
+
+.ct-shot { margin: 0; }
+.ct-shot img { aspect-ratio: 16 / 9; display: block; height: auto; object-fit: cover; width: 100%; }
+.ct-shot figcaption { padding: 1rem 1.3rem 1.2rem; }
+
+.ct-engines { display: grid; gap: 1rem; margin-top: 2rem; }
+@media (min-width: 700px) { .ct-engines { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1040px) { .ct-engines { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ct-engine-card { display: grid; gap: 0.4rem; padding: 1.2rem 1.3rem; }
+
+.ct-pricing { display: grid; gap: 1.4rem; max-width: 58rem; }
+@media (min-width: 820px) { .ct-pricing { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ct-plan { align-content: start; display: grid; gap: 1rem; justify-items: start; padding: clamp(1.4rem, 3vw, 2rem); }
+.ct-plan--pro { border-color: var(--ct-violet); box-shadow: 0 6px 0 var(--ct-violet); }
+.ct-plan--pro:hover { box-shadow: 0 9px 0 var(--ct-violet); }
+.ct-plan__badge { position: absolute; right: 1.2rem; top: 1.2rem; }
+.ct-plan__price { align-items: baseline; color: var(--ct-text-soft); display: flex; font-weight: 700; gap: 0.5rem; margin: 0; }
+.ct-plan__price b { color: var(--ct-heading); font: 800 2.6rem/1 var(--ct-font-display); }
+.ct-plan .ct-checks { width: 100%; }
+.ct-plan .ct-checks li { background: var(--ct-surface-2); font-size: 0.95rem; }
+
+.ct-classic-offer { align-items: center; display: grid; gap: 1.4rem; padding: clamp(1.4rem, 3vw, 2rem); }
+@media (min-width: 860px) { .ct-classic-offer { grid-template-columns: 1.4fr 1fr; } }
+.ct-classic-offer > div { display: grid; gap: 0.8rem; justify-items: start; }
+
+.ct-faq-wrap { max-width: 52rem; }
+.ct-faq { display: grid; gap: 0.7rem; }
+.ct-faq details {
+  background: var(--ct-surface);
+  border: 2px solid var(--ct-line);
+  border-radius: var(--ct-radius);
+  padding: 0.9rem 1.2rem;
+}
+.ct-faq summary { color: var(--ct-heading); cursor: pointer; font-weight: 800; }
+.ct-faq details p { color: var(--ct-text-soft); margin: 0.7rem 0 0.2rem; }
+
+.ct-pro [hidden] { display: none !important; }
+.ct-pro__inner { display: grid; gap: 1.2rem; max-width: 52rem; }
+.ct-pro__card { display: grid; gap: 0.8rem; padding: clamp(1.3rem, 3vw, 1.9rem); }
+.ct-pro__card:hover { box-shadow: var(--ct-lip); transform: none; }
+.ct-pro__files { display: grid; gap: 0.6rem; }
+.ct-pro__file { border: 2px solid var(--ct-line); border-radius: 16px; display: grid; gap: 0.2rem; padding: 0.7rem 0.9rem; }
+.ct-pro__dl { display: grid; gap: 0.15rem; text-decoration: none; }
+.ct-pro__dl:hover .ct-pro__file-title { text-decoration: underline; }
+.ct-pro__file-title { color: var(--ct-heading); font-weight: 800; }
+.ct-pro__file-meta, .ct-pro__sha summary { color: var(--ct-text-mute); font-size: 0.85rem; }
+.ct-pro__sha code { font-size: 0.75rem; overflow-wrap: anywhere; }
+.ct-pro__older summary { color: var(--ct-heading); cursor: pointer; font-weight: 800; }
+.ct-pro__install { display: grid; gap: 0.3rem 1rem; margin: 0; }
+.ct-pro__install dt { color: var(--ct-heading); font-weight: 800; margin-top: 0.5rem; }
+.ct-pro__install dd { color: var(--ct-text-soft); margin: 0; }
+.ct-pro__form { align-items: end; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.ct-pro__label { flex-basis: 100%; font-weight: 800; }
+.ct-pro__form input {
+  background: var(--ct-surface);
+  border: 2px solid var(--ct-line-strong);
+  border-radius: 999px;
+  color: var(--ct-ink);
+  flex: 1 1 16rem;
+  font: inherit;
+  padding: 0.7rem 1rem;
+}
+.ct-pro__forget { background: none; border: 0; color: var(--ct-violet-deep); cursor: pointer; font: inherit; padding: 0; text-decoration: underline; }
+
+.ct-legal { color: var(--ct-text-soft); max-width: 48rem; }
+.ct-legal h1 { color: var(--ct-heading); font: 800 clamp(2rem, 4vw, 2.6rem)/1.1 var(--ct-font-display); margin: 0 0 1rem; }
+.ct-legal h2 { color: var(--ct-heading); font: 800 1.4rem/1.2 var(--ct-font-display); margin: 2rem 0 0.6rem; }
+.ct-legal p, .ct-legal li { line-height: 1.6; }
+.ct-legal ul { padding-left: 1.2rem; }
+.ct-legal a { color: var(--ct-violet-deep); }
+

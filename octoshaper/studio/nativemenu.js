@@ -2,7 +2,7 @@
 // of the screen, the window's menu bar on Windows), built from the very same list as
 // the web edition's in-page menus, with the same commands, labels and shortcuts. The
 // page keeps the items' enabled, checked and label state in step.
-import { mac } from './platform.js?v=e2bbaab254';
+import { mac } from './platform.js?v=d3fc32ef92';
 
 const label = c => typeof c.label === 'function' ? c.label() : c.label;
 // 'Mod+Shift+S' -> 'CmdOrCtrl+Shift+S'
@@ -50,7 +50,7 @@ export async function nativeMenu(commands, menus, { appItems = [], editItems = t
   const subs = [];
   // the macOS app menu: About, settings, Hide, Quit
   if (mac) {
-    subs.push(await Submenu.new({ text: 'OctoShaper', items: await build([...appItems, '-', { predefined: 'Services' }, '-', { predefined: 'Hide' }, { predefined: 'HideOthers' }, { predefined: 'ShowAll' }, '-', { predefined: 'Quit' }]) }));
+    subs.push(await Submenu.new({ text: 'OctoShaper Studio', items: await build([...appItems, '-', { predefined: 'Services' }, '-', { predefined: 'Hide' }, { predefined: 'HideOthers' }, { predefined: 'ShowAll' }, '-', { predefined: 'Quit' }]) }));
   }
   for (const m of menus) {
     if (m.hidden && m.hidden()) continue;

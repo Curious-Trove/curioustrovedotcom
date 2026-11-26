@@ -1,0 +1,17 @@
+// The poster that market.octo pins on its wall, as a picture("poster.png"). It was
+// made here: `./octo png samples/images/poster.octo poster > samples/images/poster.png`.
+// A PNG can come from anywhere; this one shows that an image node can be saved too.
+sky = gradient(as: line, ramp: [#2b1a5e, #c8372d, #ffb347], turn: 90, size: 128)
+sun_disc = gradient(as: round, ramp: [#ffffff, #000000], size: 128)
+sun = pixels(sun_disc, value: src > 0.72, color: #ffe08a, alpha: src > 0.72)
+sky_sun = blend(sky, sun, mode: screen, amount: 1)
+hills = noise(as: ridged, scale: 2, detail: 3, seed: 6)
+ridge = pixels(hills, value: 0, alpha: y < 0.25 + src * 0.25, color: #1a1033)
+scene = blend(sky_sun, ridge, mode: mix, amount: 1)
+words = text("MARKET", color: #ffffff)
+outlined = edges(words, as: outline, width: 0.04, color: #1a1033)
+low = tile(outlined, as: offset, x: 0, y: 0.3)
+poster = blend(scene, low, mode: mix, amount: 1)
+card = box(w: 4, h: 4, d: 0.1)
+framed = color(card, texture: poster, map: face)
+out = output(framed)

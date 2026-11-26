@@ -2,18 +2,18 @@
 // three views (code, graph, 3D), each a panel the workspace shows as a tab. Every edit,
 // from any view or from an AI agent, goes through refresh(), which re-reads the graph
 // and rewrites the code.
-import { Viewport, cssColor, camera } from './render.js?v=e2bbaab254';
-import { GraphView } from './graph.js?v=e2bbaab254';
-import { CodeView } from './code.js?v=e2bbaab254';
-import { ParamsCard } from './params.js?v=e2bbaab254';
-import { History } from './history.js?v=e2bbaab254';
-import { ToolOverlay } from './handles.js?v=e2bbaab254';
-import { KEYS, keysButton, keysCard } from './keys.js?v=e2bbaab254';
-import { ShapeTools } from './shapes.js?v=e2bbaab254';
-import { ImagePanel } from './imagetab.js?v=e2bbaab254';
-import { DrawPanel } from './drawtab.js?v=e2bbaab254';
-import { environment, environments, setEnvironment, onEnvironment } from './environment.js?v=e2bbaab254';
-import { editEnvironment } from './envedit.js?v=e2bbaab254';
+import { Viewport, cssColor, camera } from './render.js?v=d3fc32ef92';
+import { GraphView } from './graph.js?v=d3fc32ef92';
+import { CodeView } from './code.js?v=d3fc32ef92';
+import { ParamsCard } from './params.js?v=d3fc32ef92';
+import { History } from './history.js?v=d3fc32ef92';
+import { ToolOverlay } from './handles.js?v=d3fc32ef92';
+import { KEYS, keysButton, keysCard } from './keys.js?v=d3fc32ef92';
+import { ShapeTools } from './shapes.js?v=d3fc32ef92';
+import { ImagePanel } from './imagetab.js?v=d3fc32ef92';
+import { DrawPanel } from './drawtab.js?v=d3fc32ef92';
+import { environment, environments, setEnvironment, onEnvironment } from './environment.js?v=d3fc32ef92';
+import { editEnvironment } from './envedit.js?v=d3fc32ef92';
 
 const h = (tag, cls, html) => {
   const e = document.createElement(tag);
@@ -117,7 +117,9 @@ export class OctoDocument {
       p.addEventListener('pointerdown', () => this.studio.activate(this, kind), true);
       p.addEventListener('focusin', () => this.studio.activate(this, kind));
     }
-    this.$ = sel => { for (const p of Object.values(this.panels)) { const e = p.querySelector(sel); if (e) return e; } return null; };
+    // a panel's head lives in its group's bar while the panel is in front (dock.js), so it is kept here too
+    for (const [k, p] of Object.entries(this.panels)) { p.head = p.querySelector(':scope > .panel-head'); p.head?.classList.add(k + '-head'); }
+    this.$ = sel => { for (const p of Object.values(this.panels)) { const e = p.querySelector(sel) || p.head?.querySelector(sel); if (e) return e; } return null; };
 
     this.viewport = new Viewport(this.$('.view3d'));
     // the params card floats over the bottom of the view: fitting frames the rest
@@ -144,6 +146,12 @@ export class OctoDocument {
       openUsed: n => this.studio.openUsed(this, (n.settings.file ? n.settings.file.text : '').replace(/^"|"$/g, '')),
       openEditor: (n, editor) => this.openEditor(n, editor),
     });
+    // the params card floats over the bottom left of the graph: fitting keeps the nodes above it
+    this.graphView.coverBottom = () => {
+      const card = this.$('.graph-params'), g = this.$('.graph-view');
+      if (!card || card.classList.contains('empty') || card.offsetParent === null || !g) return 0;
+      return Math.max(0, g.getBoundingClientRect().bottom - card.getBoundingClientRect().top + 8);
+    };
     const paramEdit = fn => this.edit(fn, { rebuild: false });
     const paramLive = (name, v) => {
       if (v && v.curve) this.graph.setCurve(name, v.curve);
@@ -530,7 +538,7 @@ export class OctoDocument {
     if (sh.triangles) cost.push(`${num(sh.triangles)} triangles`, `${num(sh.meshes)} mesh${sh.meshes === 1 ? '' : 'es'}`, `${sh.runs} material${sh.runs === 1 ? '' : 's'}`);
     if (sh.images) cost.push(`${sh.images} image${sh.images === 1 ? '' : 's'}, ${mem}`);
     if (this.evalMs != null) cost.push(`${this.evalMs < 10 ? this.evalMs.toFixed(1) : Math.round(this.evalMs)} ms`);
-    if (cost.length) html += chip(cost.join(' · '), 'quiet' + (sh.runs > 24 || this.evalMs > 50 ? ' warn' : ''), 'What the 3D view shows costs: triangles, different meshes (shapes that share one are stored once and instanced; the deformers say when each shape gets its own), materials (each is one draw call), texture memory with mipmaps, and the time to generate everything again');
+    if (cost.length) html += chip(`<span class="cost">${cost.join(' · ')}</span>`, 'quiet' + (sh.runs > 24 || this.evalMs > 50 ? ' warn' : ''), cost.join(' · ') + '. What the 3D view shows costs: triangles, different meshes (shapes that share one are stored once and instanced; the deformers say when each shape gets its own), materials (each is one draw call), texture memory with mipmaps, and the time to generate everything again');
     if (failed) html += chip(`${failed} with errors`, 'bad');
     this.$('.stats').innerHTML = html;
   }

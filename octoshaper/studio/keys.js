@@ -1,7 +1,7 @@
 // Shortcuts and gestures, written once and shown the same way everywhere: in a
 // card from each window's Keys button, in the card the 3D view shows while
 // drawing, and in Help ▸ Keyboard shortcuts.
-import { keyLabel } from './menu.js?v=e2bbaab254';
+import { keyLabel } from './menu.js?v=d3fc32ef92';
 
 export const KEYS = {
   code: ['Code', [

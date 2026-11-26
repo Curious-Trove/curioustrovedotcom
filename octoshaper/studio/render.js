@@ -1,9 +1,9 @@
-// WebGL2 renderer for octolang meshes: the main 3D view and the node previews.
+// WebGL2 renderer for OctoShaper core meshes: the main 3D view and the node previews.
 // Vertex layout from the core: position, normal, colour, texture coordinates, glow, the colour painted over (15 floats).
 // A mesh comes in runs of one material each; a material is one of seven presets
 // (standard, unlit, toon, foliage, water, glass, glow), drawn by one shader here.
 
-import { environment, onEnvironment } from './environment.js?v=e2bbaab254';
+import { environment, onEnvironment } from './environment.js?v=d3fc32ef92';
 
 const STRIDE = 60;
 const PRESETS = { standard: 0, unlit: 1, toon: 2, foliage: 3, water: 4, glass: 5, glow: 6 };

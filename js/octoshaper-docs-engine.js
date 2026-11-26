@@ -1,5 +1,5 @@
 (function() {
-  var engines = ['unity', 'godot'];
+  var engines = ['unity'];   // the Classic Godot edition was dropped: OctoShaper Studio has a Godot integration
   var availability = {
     unity: true,
     godot: false

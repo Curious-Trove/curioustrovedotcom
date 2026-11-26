@@ -1,0 +1,83 @@
+// A lighthouse on the rocks: images made in the graph and laid on with no unwrapping.
+// The tower's rain streaks are noise smeared downwards, wrapped once around each
+// floor (map: wrap); the stone of the cottage is bricks, stained, warped a little and
+// shaded so the joints sink in; the rocks are noise that also pushes their surface
+// in and out. The lamp glows, its room is glass, and a curve shapes the tower.
+// Try: open the Image tab to see each image, or bend the profile curve in Params.
+
+param floors = 7 in 3..12
+param width = 5 in 3..8
+param profile = curve [0 1, 0.3 0.86, 0.8 0.74, 1 0.7]
+param bands = 4 in 1..8
+
+// images: rain streaks to wrap around the tower, and stone built up in steps
+drips = noise(as: fibre, scale: 6, detail: 3)
+streaks = blur(drips, as: streak, angle: 90, radius: 0.08)
+weathered = colorize(streaks, ramp: [#b9b2aa, #ffffff])
+bricks = pattern(as: bricks, rows: 8, cols: 4, gap: 0.08, vary: 0.4)
+wobbly = warp(bricks, as: push, amount: 0.04, scale: 3)
+sunk = shade(wobbly, as: bevel, angle: 135, depth: 1, width: 0.05)
+stains = noise(as: smooth, scale: 3, detail: 4)
+mossy = blend(sunk, stains, mode: multiply, amount: 0.35)
+stone = colorize(mossy, ramp: [#4a4652, #9a9088, #d8cfc0])
+slates = pattern(as: zigzag, rows: 8, cols: 4, gap: 0.15)
+slate = colorize(slates, ramp: [#2b2440, #4f5a86])
+
+// the tower: floors that follow the profile curve, in red and white bands, with
+// rain streaks wrapped once around each floor
+base = box(w: width, h: floors * 2.4, d: width, y: 2)
+levels = split(base, axis: y, count: floors)
+shaped = scale(levels, x: profile(t), z: profile(t))
+round = shape(shaped, as: cylinder, top: profile(t + 1 / n) / profile(t), sides: 24)
+tower = color(round, ramp: [#c8372d, #f4efe6], at: floor(t * bands * 2) % 2, texture: weathered, map: wrap, rough: 0.5)
+
+// the gallery: a ring of railings, the lamp room of glass, and the lamp itself
+deck = box(w: width * 1.15, h: 0.3, d: width * 1.15, y: (2 + floors * 2.4))
+deck_round = shape(deck, as: cylinder, sides: 24)
+rail_box = box(w: width * 1.1, h: 0.25, d: width * 1.1, y: (2 + floors * 2.4) + 1.2)
+rail = shape(rail_box, as: torus, thickness: 0.06, sides: 32, rings: 6)
+pickets = circle(count: 16, radius: width * 0.54, w: 0.08, h: 1.2, d: 0.08)
+pickets_up = move(pickets, y: (2 + floors * 2.4) + 0.3)
+iron = merge(deck_round, rail, pickets_up)
+dark_iron = color(iron, color: #2b2440, metal: 0.7, rough: 0.35)
+room = box(w: width * 0.62, h: 2.2, d: width * 0.62, y: (2 + floors * 2.4) + 0.3)
+glass_room = shape(room, as: cylinder, sides: 12)
+panes = color(glass_room, color: #bfe3ff, material: glass)
+lamp_box = box(w: 1, h: 1.2, d: 1, y: (2 + floors * 2.4) + 0.8)
+lamp_ball = shape(lamp_box, as: sphere, sides: 16, rings: 10)
+lamp = color(lamp_ball, color: #ffe08a, material: glow, emit: 3)
+cap_box = box(w: width * 0.75, h: 1.6, d: width * 0.75, y: (2 + floors * 2.4) + 2.5)
+cap = shape(cap_box, as: dome, sides: 16, rings: 6)
+cap_red = color(cap, color: #c8372d, metal: 0.3, rough: 0.4)
+
+// the keeper's cottage: stone walls, a slate roof, a door and a name board
+cottage = box(w: 6, h: 3, d: 4, x: 6.5, y: 2, z: 1)
+walls = color(cottage, texture: stone, bump: mossy, map: box, scale: 3)
+roof_box = box(w: 6.6, h: 2, d: 4.6, x: 6.5, y: 5, z: 1)
+roof_shape = shape(roof_box, as: roof)
+roof = color(roof_shape, texture: slate, map: box, scale: 2)
+door_box = box(w: 1, h: 1.9, d: 0.1, x: 5, y: 2, z: 3.05)
+door = color(door_box, color: #2b2440)
+param sign_at = [7.6 4.45 3.1]
+name = text("NORTH POINT", color: #f4efe6)
+board_box = box(w: 3.6, h: 0.7, d: 0.1, x: 7.6, y: 4.1, z: 3.05)
+board = color(board_box, color: #2b2440)
+letters = decal(board_box, name, size: 3.2, at: sign_at, filter: pixel)
+
+// the rocks: boulders rounded and pushed about by noise, and the sea around them
+reef = box(w: 22, h: 2, d: 18, x: 2, y: 0)
+heaps = scatter(reef, count: 26, size: rand(2, 4.5), seed: 3)
+boulders = size(heaps, h: rand(1.5, 3.2))
+rounded = smooth(boulders, steps: 2)
+rough_rock = displace(rounded, by: noise(x * 0.8, y * 0.8, z * 0.8) * 0.5, detail: 0.6)
+rock_look = noise(as: ridged, scale: 2, detail: 4)
+rock_rgb = colorize(rock_look, ramp: [#3a3640, #6f6a72, #a39b92])
+rocks = color(rough_rock, texture: rock_rgb, map: world, scale: 6, shading: flat)
+ledge = box(w: 14, h: 2, d: 10, x: 3, y: 0)
+ledge_smooth = shape(ledge, as: box, bevel: 0.2)
+ledge_stone = color(ledge_smooth, texture: rock_rgb, map: world, scale: 6)
+sea_box = box(w: 44, h: 0.6, d: 40, x: 2, y: -0.3)
+sea_disc = shape(sea_box, as: cylinder, sides: 40)
+sea = color(sea_disc, color: #2f7fb8, material: water)
+
+out = output(tower, dark_iron, panes, lamp, cap_red, walls, roof, door, board, letters, rocks, ledge_stone, sea)

@@ -1,8 +1,8 @@
 // Exports: glTF (binary or JSON), a picture of the model, or a copy of the code.
 // The dialog remembers the last choices; "Export again" repeats them without asking.
-import { modal, h } from './dialogs.js?v=e2bbaab254';
-import { FORMATS, b64, saveAs } from './platform.js?v=e2bbaab254';
-import { track } from './analytics.js?v=e2bbaab254';
+import { modal, h } from './dialogs.js?v=d3fc32ef92';
+import { FORMATS, b64, saveAs } from './platform.js?v=d3fc32ef92';
+import { track } from './analytics.js?v=d3fc32ef92';
 
 const KEY = 'octo.export';
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
@@ -33,7 +33,7 @@ export function glbToGltf(bytes) {
     const n = json.buffers[0].byteLength ?? bin.length;
     json.buffers[0].uri = 'data:application/octet-stream;base64,' + b64(bin.subarray(0, n));
   }
-  json.asset = { ...(json.asset || {}), generator: (json.asset && json.asset.generator) || 'OctoShaper' };
+  json.asset = { ...(json.asset || {}), generator: (json.asset && json.asset.generator) || 'OctoShaper Studio' };
   return JSON.stringify(json, null, 1);
 }
 

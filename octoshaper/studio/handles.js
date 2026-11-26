@@ -18,7 +18,7 @@
 // line), double-click or press Enter to finish, Backspace takes the last point
 // back, Escape stops. Dragging still orbits.
 
-import { KEYS, keysCard } from './keys.js?v=e2bbaab254';
+import { KEYS, keysCard } from './keys.js?v=d3fc32ef92';
 
 const HIT = 11; // px
 const ARROW = 56; // px, an axis arrow's length on screen

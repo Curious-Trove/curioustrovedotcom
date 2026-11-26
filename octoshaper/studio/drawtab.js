@@ -1,8 +1,8 @@
 // The Draw tab: a flat editor for anything 2D. A point-list param is edited from
 // above, the front or the side; a curve param on its 0 to 1 graph. Points snap to
 // a grid, can be typed, and can be mirrored to make the other half of a shape.
-import { wheelIntent } from './wheel.js?v=e2bbaab254';
-import { curveValue } from './params.js?v=e2bbaab254';
+import { wheelIntent } from './wheel.js?v=d3fc32ef92';
+import { curveValue } from './params.js?v=d3fc32ef92';
 
 const h = (tag, cls, text) => {
   const e = document.createElement(tag);
@@ -69,6 +69,9 @@ export function mirrored(pts, a, curve) {
 
 export class DrawPanel {
   // host: { doc(), graph(), live(fn, kind), edit(fn), toast(text) }
+  // the panel and its head, which is in the dock's bar while the tab is in front
+  all(sel) { return [...this.root.querySelectorAll(sel), ...(this.root.head ? this.root.head.querySelectorAll(sel) : [])]; }
+
   constructor(root, host) {
     this.root = root;
     this.host = host;
@@ -164,14 +167,14 @@ export class DrawPanel {
     this.mode = curve ? 'smooth' : ['smooth', 'straight', 'round'].includes(said('curve')) ? said('curve') : 'smooth';
     if (document.activeElement !== this.linePick) this.linePick.value = this.mode;
     this.closedBtn.classList.toggle('on', this.closed);
-    for (const e of this.root.querySelectorAll('.draw-points')) e.hidden = !p || curve;
+    for (const e of this.all('.draw-points')) e.hidden = !p || curve;
     if (!this.snapSet || this.snapFor !== this.name) {
       const ts = parseFloat(st.snap && st.snap.text);
       this.snap = curve ? 0.05 : ts > 0 ? ts : 0.5;
       this.snapFor = this.name; this.snapSet = false;
     }
     if (document.activeElement !== this.snapIn) this.snapIn.value = String(this.snap);
-    for (const e of this.root.querySelectorAll('.draw-only')) e.hidden = !p;
+    for (const e of this.all('.draw-only')) e.hidden = !p;
     this.planePick.hidden = !p || curve;
     this.planePick.value = this.plane;
     this.info.textContent = p ? '' : 'nothing to draw yet: add a spline tool or a curve in Params, or draw an outline in the 3D view';

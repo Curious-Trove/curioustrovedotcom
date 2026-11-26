@@ -1,5 +1,5 @@
 // Where files come from and go to. The same studio runs in a browser (the free web
-// edition) and in the OctoShaper desktop app (Pro, Tauri); this file is where the two
+// edition) and in the OctoShaper Studio desktop app (Pro, Tauri); this file is where the two
 // differ, so the rest of the studio never asks which one it is in.
 //
 // A file reference ("ref") is what Save writes back to:

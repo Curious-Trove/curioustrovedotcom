@@ -2,8 +2,8 @@
 // server): whether agents may connect, the port, an access token, the folder agents
 // may save into, how to connect a client, and what agents did lately. The settings
 // live in the app (desktop/src/agent.rs), which applies them at once and keeps them.
-import { modal, h } from './dialogs.js?v=e2bbaab254';
-import { invoke } from './platform.js?v=e2bbaab254';
+import { modal, h } from './dialogs.js?v=d3fc32ef92';
+import { invoke } from './platform.js?v=d3fc32ef92';
 
 const ago = ms => {
   const s = Math.max(0, Math.round((Date.now() - ms) / 1000));

@@ -33,7 +33,7 @@
       el.className = 'boot boot-failed';
       el.innerHTML = '<img class="boot-logo" src="logo.svg" alt="">' +
         '<h1>' + esc(title) + '</h1>' + html +
-        '<p class="boot-links"><a href="https://curioustrove.com/octoshaper/">About OctoShaper</a> · ' +
+        '<p class="boot-links"><a href="https://curioustrove.com/octoshaper/">About OctoShaper Studio</a> · ' +
         '<a href="https://curioustrove.itch.io/octoshaper/community" target="_blank" rel="noopener">Ask on the forum</a></p>';
       document.body.classList.add('boot-stopped');
     };

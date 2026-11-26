@@ -3,7 +3,7 @@
 // the pointer rests on a node's type in the graph, on a type name in the code, or on
 // an entry of the add-node menu. The pictures are drawn by the studio's renderer from
 // real OctoLang, so they always match what the node does.
-import { camera, cssColor } from './render.js?v=e2bbaab254';
+import { camera, cssColor } from './render.js?v=d3fc32ef92';
 
 const h = (tag, cls, text) => {
   const e = document.createElement(tag);

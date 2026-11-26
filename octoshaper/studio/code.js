@@ -2,7 +2,7 @@
 // with line numbers and error marks, and the list of errors under it. Clicking a
 // colour (#rrggbb) opens a colour picker beside it, which writes into the code.
 
-import { colorPicker } from './colorpick.js?v=e2bbaab254';
+import { colorPicker } from './colorpick.js?v=d3fc32ef92';
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const FUNCS = new Set(['rand', 'noise', 'sin', 'cos', 'abs', 'floor', 'round', 'min', 'max', 'clamp', 'mix', 'if', 'sqrt', 'pick', 'has']);

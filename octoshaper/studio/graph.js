@@ -1,9 +1,9 @@
 // The node editor. It draws the graph from the core's JSON and turns every
 // gesture into one call of the core's editing API; the app then re-reads the
 // graph and rewrites the code, which stays the one true copy.
-import { wheelIntent } from './wheel.js?v=e2bbaab254';
-import { explain, meaning, VARS, PIXEL_VARS, FUNCS, OPS, LABEL } from './help.js?v=e2bbaab254';
-import { colorPicker } from './colorpick.js?v=e2bbaab254';
+import { wheelIntent } from './wheel.js?v=d3fc32ef92';
+import { explain, meaning, VARS, PIXEL_VARS, FUNCS, OPS, LABEL } from './help.js?v=d3fc32ef92';
+import { colorPicker } from './colorpick.js?v=d3fc32ef92';
 
 const NS = 'http://www.w3.org/2000/svg';
 const h = (tag, cls, text) => {
@@ -94,11 +94,15 @@ export class GraphView {
       x0 = Math.min(x0, n.x); y0 = Math.min(y0, n.y); x1 = Math.max(x1, n.x + w); y1 = Math.max(y1, n.y + hh);
     }
     const r = this.root.getBoundingClientRect();
+    // the params card floats over the bottom left: the graph is fitted above it when that leaves
+    // it room, beside it otherwise (coverBottom says how much it covers)
+    const cover = this.coverBottom ? this.coverBottom() : 0;
+    const H = cover && r.height - cover > r.height * 0.45 ? r.height - cover : r.height;
     // a long graph is shown from its start at a readable size rather than as a strip of dots
-    const z = Math.min(1.1, Math.max(0.42, Math.min((r.width - 60) / (x1 - x0), (r.height - 60) / (y1 - y0))));
+    const z = Math.min(1.1, Math.max(0.34, Math.min((r.width - 60) / (x1 - x0), (H - 60) / (y1 - y0))));
     this.zoom = z;
     const px = (x1 - x0) * z > r.width - 60 ? 30 - x0 * z : (r.width - (x1 - x0) * z) / 2 - x0 * z;
-    const py = (y1 - y0) * z > r.height - 60 ? 30 - y0 * z : (r.height - (y1 - y0) * z) / 2 - y0 * z;
+    const py = (y1 - y0) * z > H - 60 ? 30 - y0 * z : (H - (y1 - y0) * z) / 2 - y0 * z;
     this.pan = { x: px, y: py };
     this.apply();
   }

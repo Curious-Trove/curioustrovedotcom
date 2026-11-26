@@ -10,7 +10,7 @@
 //
 // The core finds what is under the pointer (octo_node_pick); this only turns the
 // pointer into rays and edits into text.
-import { colorPicker } from './colorpick.js?v=e2bbaab254';
+import { colorPicker } from './colorpick.js?v=d3fc32ef92';
 
 const HIT = 12;
 const AXIS_COLORS = ['#e5484d', '#30a46c', '#3e63dd'];

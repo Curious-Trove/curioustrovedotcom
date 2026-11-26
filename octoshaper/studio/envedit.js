@@ -1,8 +1,8 @@
 // The environment editor (View ▸ Environment ▸ Edit): the GLSL of the light the 3D view
 // shows models in. Editing a built-in one saves a copy under a new name. See environment.js.
-import { modal, h } from './dialogs.js?v=e2bbaab254';
-import { environment, BUILT_IN, saveEnvironment, removeEnvironment, setEnvironment, previewEnvironment } from './environment.js?v=e2bbaab254';
-import { checkEnvironment } from './render.js?v=e2bbaab254';
+import { modal, h } from './dialogs.js?v=d3fc32ef92';
+import { environment, BUILT_IN, saveEnvironment, removeEnvironment, setEnvironment, previewEnvironment } from './environment.js?v=d3fc32ef92';
+import { checkEnvironment } from './render.js?v=d3fc32ef92';
 
 const HELP = 'Five functions, directions in the world with y up: sunDir(), sunColor(), ambient(n), background(d) (alpha 0 shows the window) and fog(col, d, far) (far from 0 to 1). uTime is seconds and uWindow the window\'s colour. It is the studio\'s: no file and no export holds it.';
 

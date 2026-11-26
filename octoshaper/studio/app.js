@@ -1,47 +1,51 @@
-// OctoShaper studio. Each open document (an asset) has three views, code, graph and
+// OctoShaper Studio. Each open document (an asset) has three views, code, graph and
 // 3D, shown as tabs the person can arrange; the code is the file, and the other views
 // are other ways to show and edit it. The same page is the free web edition and the
 // desktop app (Pro); platform.js is where they differ, and the AI menu is the
 // desktop app's only addition.
-import { loadOcto } from './octo.js?v=e2bbaab254';
-import { Previewer } from './render.js?v=e2bbaab254';
-import { NodeDoc } from './nodedoc.js?v=e2bbaab254';
-import { markdown } from './markdown.js?v=e2bbaab254';
-import { nativeMenu } from './nativemenu.js?v=e2bbaab254';
-import { connectAgent } from './agent.js?v=e2bbaab254';
-import { OctoDocument, KINDS, ALL_KINDS, KIND_LABEL } from './document.js?v=e2bbaab254';
-import { Dock } from './dock.js?v=e2bbaab254';
-import { Commands, MenuBar, popup, commandPalette, keyLabel } from './menu.js?v=e2bbaab254';
-import { modal, confirmClose, askText, shortcutsDialog, h } from './dialogs.js?v=e2bbaab254';
-import { exportDialog, runExport, lastExport } from './export.js?v=e2bbaab254';
-import { aiSettingsDialog } from './ai.js?v=e2bbaab254';
-import * as P from './platform.js?v=e2bbaab254';
-import { KEYS } from './keys.js?v=e2bbaab254';
-import { editEnvironment } from './envedit.js?v=e2bbaab254';
-import { VERSION, RELEASED, CHANNEL, FEEDBACK } from './version.js?v=e2bbaab254';
-import { track, trackOnce, trackError, tracking } from './analytics.js?v=e2bbaab254';
+import { loadOcto } from './octo.js?v=d3fc32ef92';
+import { Previewer } from './render.js?v=d3fc32ef92';
+import { NodeDoc } from './nodedoc.js?v=d3fc32ef92';
+import { markdown } from './markdown.js?v=d3fc32ef92';
+import { nativeMenu } from './nativemenu.js?v=d3fc32ef92';
+import { connectAgent } from './agent.js?v=d3fc32ef92';
+import { connectLink } from './livelink.js?v=d3fc32ef92';
+import { ProjectPanel } from './project.js?v=d3fc32ef92';
+import { OctoDocument, KINDS, ALL_KINDS, KIND_LABEL } from './document.js?v=d3fc32ef92';
+import { Dock } from './dock.js?v=d3fc32ef92';
+import { Commands, MenuBar, popup, commandPalette, keyLabel } from './menu.js?v=d3fc32ef92';
+import { modal, confirmClose, askText, shortcutsDialog, h } from './dialogs.js?v=d3fc32ef92';
+import { exportDialog, runExport, lastExport } from './export.js?v=d3fc32ef92';
+import { aiSettingsDialog } from './ai.js?v=d3fc32ef92';
+import * as P from './platform.js?v=d3fc32ef92';
+import { KEYS } from './keys.js?v=d3fc32ef92';
+import { editEnvironment } from './envedit.js?v=d3fc32ef92';
+import { Tour } from './tour.js?v=d3fc32ef92';
+import { VERSION, RELEASED, CHANNEL, FEEDBACK } from './version.js?v=d3fc32ef92';
+import { track, trackOnce, trackError, tracking } from './analytics.js?v=d3fc32ef92';
 
 // web/boot.js found something missing and said so on the page: stop here
 const boot = window.octoBoot || { ok: true, done() {}, fail() {} };
 if (!boot.ok) { track('Studio Unsupported', { missing: boot.missing.join(', ') }); await new Promise(() => {}); }
 
-const SAMPLES = [
-  ['hello', 'Hello, box'],
-  ['village', 'Village'],
-  ['tower', 'Tower'],
-  ['forest', 'Forest'],
-  ['castle', 'Castle'],
-  ['tree', 'Tree'],
-  ['terrain', 'Terrain'],
-  ['street', 'Street (tools)'],
-  ['geometry', 'Square (custom geometry)'],
-  ['keep', 'Keep (textures and materials)'],
-  ['terrace', 'Terrace (reuse and hand edits)'],
-  ['ruin', 'Ruin (chips, wear, bends)'],
-  ['island', 'Island (images that shape, raster, palette)'],
-  ['overgrown', 'Overgrown (ivy, moss, signs)'],
-  ['diorama', 'Diorama (built and painted by hand)'],
-];
+// The samples are a project of their own: samples/samples.json lists them in groups, a folder
+// each (start, shapes, nature, images, hand), in the order to read them. A sample's id is its
+// path in samples/ without .octo. Ids from before the groups still open the same sample.
+const OLD_SAMPLES = {
+  hello: 'start/hello', village: 'start/village', tower: 'shapes/tower', castle: 'shapes/castle', geometry: 'shapes/plaza',
+  forest: 'nature/forest', tree: 'nature/tree', overgrown: 'nature/overgrown', ruin: 'nature/ruin', keep: 'images/lighthouse',
+  island: 'images/island', terrace: 'hand/terrace', diorama: 'hand/diorama', 'kit/window': 'hand/kit/window', 'kit/lamp': 'hand/kit/lamp',
+};
+const sampleId = id => (id && OLD_SAMPLES[id]) || id;
+let SAMPLE_INDEX = { name: 'Samples', groups: [] };
+try {
+  const r = await fetch(P.asset('samples/samples.json'));
+  if (r.ok) SAMPLE_INDEX = await r.json();
+} catch (e) { console.warn('the list of samples is not available', e); }
+const SAMPLE_LIST = SAMPLE_INDEX.groups.flatMap(g => g.samples.map(x => ({ ...x, group: g.title })));
+const sampleInfo = id => SAMPLE_LIST.find(x => x.id === id) || null;
+const SAMPLES_ROOT = 'samples';
+const samplePath = id => `${SAMPLES_ROOT}/${id}.octo`;
 const NEW_TEXT = `// A new shape. Double-click the graph to add a node, or write one line per node here.
 
 param size = 4 in 1..10
@@ -56,7 +60,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
 };
 
-const octo = await loadOcto('octo.wasm?v=e2bbaab254');
+const octo = await loadOcto('octo.wasm?v=d3fc32ef92');
 const previewer = new Previewer();
 const nodeDoc = new NodeDoc(octo, previewer);
 document.body.classList.add('edition-' + P.EDITION);
@@ -65,6 +69,7 @@ const docs = new Map();   // id -> OctoDocument
 let active = null;
 let seq = 0;
 let agentLink = null;
+let liveLink = null;      // engine editors following the open files (desktop app)
 let studio = null;      // what an AI agent uses (the end of this file)
 let native = null;      // the desktop app's menu bar, when it has one
 
@@ -97,6 +102,8 @@ const host = {
     if (what !== 'typing') menusChanged();
     if (what === 'text' || what === 'typing') { dock.paintTabs(); if (doc === active) updateTitle(); saveSession(); if (!restoring && doc.dirty) trackOnce('Studio Edit'); }
     if (what === 'text' && docs.size > 1) usedChanged(doc);
+    if (liveLink) liveLink.changed(doc, what);
+    if (what === 'text' || what === 'selection') projectChanged();
     if (studio && studio.onChange) studio.onChange();
   },
   activate(doc, kind) {
@@ -165,6 +172,7 @@ function placeTab(doc, kind, activate = true) {
 function setActive(doc, force = false) {
   if (doc === active && !force) return;
   active = doc;
+  if (projectPanel) queueMicrotask(projectChanged);
   // each group shows the document: a group already showing one of its tabs (the one
   // just clicked) keeps it; others show its tab of the same kind as now, or its first
   if (doc) for (const g of dock.groups()) {
@@ -182,7 +190,112 @@ function setActive(doc, force = false) {
 }
 
 function updateTitle() {
-  P.setWindowTitle(active ? `${active.dirty ? '• ' : ''}${active.name} — OctoShaper Studio` : 'OctoShaper Studio');
+  const where = project ? ` — ${project.name}` : '';
+  P.setWindowTitle(active ? `${active.dirty ? '• ' : ''}${active.name}${where} — OctoShaper Studio` : `${project ? project.name + ' — ' : ''}OctoShaper Studio`);
+}
+
+// ---- projects (the desktop app): a folder of .octo files, or an engine's project over the live link ----
+// Opening one closes what is open (asking about unsaved changes) and shows its files in the project
+// panel, where a click opens one, named by its place in the folder. The project comes back with the
+// session; a folder's files are read again then.
+
+let project = null;     // { name, root, engine: the engine's name when it is one's, files, samples: true for the samples }
+let projectPanel = null;
+// View ▸ Project panel hides the panel without closing its project (kept between visits)
+let projectHidden = store.get('octo.projectHidden') === '1';
+function setProjectHidden(v) {
+  projectHidden = v;
+  store.set('octo.projectHidden', v ? '1' : '0');
+  projectChanged(); menusChanged();
+}
+// shows the panel, or hides it; with no project open, showing it opens the samples project
+async function toggleProjectPanel() {
+  if (!project) { setProjectHidden(false); await openSamples(); return; }
+  setProjectHidden(!projectHidden);
+}
+
+const relName = (root, path) => {
+  const r = root.replace(/\\/g, '/').replace(/\/+$/, '') + '/';
+  const p = path.replace(/\\/g, '/');
+  return (p.startsWith(r) ? p.slice(r.length) : P.baseName(p)).replace(/\.octo$/, '');
+};
+
+// where a document is in the project panel: its file, or its place among the samples
+const docPath = d => !d ? null : d.ref && d.ref.kind === 'path' ? d.ref.path : project && project.samples && d.sample ? samplePath(d.sample) : null;
+function projectChanged() {
+  if (!projectPanel) return;
+  const open = [...docs.values()].map(docPath).filter(Boolean);
+  projectPanel.set({ project, files: project ? project.files : [], open, active: docPath(active), hidden: projectHidden });
+}
+
+// The samples project: every sample, in its groups, in the project panel. Opening it closes
+// nothing, since a sample is only an example; a folder or an engine's project takes its place.
+function samplesProject() {
+  const labels = {}, notes = {};
+  for (const g of SAMPLE_INDEX.groups) labels[g.dir] = g.title;
+  for (const x of SAMPLE_LIST) { labels[samplePath(x.id)] = x.title; notes[samplePath(x.id)] = x.about; }
+  return { name: SAMPLE_INDEX.name || 'Samples', root: SAMPLES_ROOT, samples: true, about: SAMPLE_INDEX.about || '', files: SAMPLE_LIST.map(x => samplePath(x.id)), labels, notes, ordered: true };
+}
+async function openSamples(focus = null) {
+  if (!(project && project.samples)) project = samplesProject();
+  if (projectHidden) setProjectHidden(false);
+  updateTitle(); menusChanged(); saveSession(); welcome.refresh(); projectChanged();
+  track('Studio Samples');
+  if (focus) return openSample(focus);
+  return null;
+}
+
+async function openProject({ name, root, engine = null }, files = null, focusPath = null) {
+  if (!(project && project.root === root && project.engine === engine)) {
+    for (const d of [...docs.values()]) if (!(await closeDoc(d))) return false;
+  }
+  try { files = files || await P.invoke('project_files', { root }); } catch (e) { failed('Could not read the project', e); return false; }
+  project = { name, root, engine, files };
+  if (projectHidden) setProjectHidden(false);
+  if (focusPath) await openInProject(focusPath);
+  updateTitle(); menusChanged(); saveSession(); welcome.refresh(); projectChanged();
+  if (!focusPath) toast(engine ? `Linked to ${engine}: ${name}. Pick a file in the project panel; edits show in the engine as you make them.` : `${name}: pick a file in the project panel.`, { ms: 5000 });
+  return true;
+}
+
+// an engine's project changed (a file added or removed there): the panel follows
+function projectFiles(root, files) {
+  if (!project || project.root !== root) return;
+  project.files = files;
+  saveSession(); projectChanged();
+}
+
+async function refreshProject() {
+  if (!project || project.engine || project.samples) return;
+  try { project.files = await P.invoke('project_files', { root: project.root }); } catch (e) { failed('Could not read the project', e); }
+  saveSession(); projectChanged();
+}
+
+async function closeProject() {
+  if (!project) return;
+  if (!project.samples) for (const d of [...docs.values()]) if (!(await closeDoc(d))) return;
+  project = null;
+  updateTitle(); menusChanged(); saveSession(); welcome.refresh(); projectChanged();
+}
+
+async function pickProject() {
+  try {
+    const root = await P.invoke('pick_project');
+    if (root) await openProject({ name: P.baseName(String(root)), root: String(root) });
+  } catch (e) { failed('Could not open the folder', e); }
+}
+
+// a file of the project that was not open: opened beside the others
+async function openInProject(path) {
+  if (project && project.samples && path.startsWith(SAMPLES_ROOT + '/')) return openSample(path.slice(SAMPLES_ROOT.length + 1).replace(/\.octo$/, ''));
+  const open = [...docs.values()].find(d => d.ref && d.ref.kind === 'path' && d.ref.path === path);
+  if (open) { focusDoc(open); return open; }
+  try {
+    const text = await P.readRef({ kind: 'path', path });
+    const d = openDocument({ name: project ? relName(project.root, path) : P.baseName(path), text, ref: { kind: 'path', path } });
+    focusDoc(d);
+    return d;
+  } catch (e) { failed(`Could not open ${path}`, e); return null; }
 }
 function updateUndo() {
   $('#undo').disabled = !(active && active.history.canUndo);
@@ -227,14 +340,14 @@ function openFor(doc, path) {
     const d = others.find(d => d.ref && d.ref.kind === 'path' && cleanPath(d.ref.path) === full);
     if (d) return d;
   }
-  if (doc.sample) { const d = others.find(d => d.sample && `${d.sample}.octo` === cleanPath(path)); if (d) return d; }
+  if (doc.sample) { const d = others.find(d => d.sample && `${d.sample}.octo` === beside(doc.sample, path)); if (d) return d; }
   const name = P.baseName(path);
   return others.find(d => d.name === name && !(doc.ref && doc.ref.kind === 'path' && d.ref)) || null;
 }
 async function readUsed(doc, path) {
   // a picture's PNG comes as bytes, a used graph as text
   const bytes = /\.png$/i.test(path);
-  if (doc.sample) { const r = await fetch(P.asset(`samples/${cleanPath(path)}`)); return !r.ok ? null : bytes ? new Uint8Array(await r.arrayBuffer()) : r.text(); }
+  if (doc.sample) { const r = await fetch(P.asset(`samples/${beside(doc.sample, path)}`)); return !r.ok ? null : bytes ? new Uint8Array(await r.arrayBuffer()) : r.text(); }
   if (doc.ref && doc.ref.kind === 'path') return P.readRef({ kind: 'path', path: beside(doc.ref.path, path) }, bytes).catch(() => null);
   if (doc.folder) return P.readIn(doc.folder, cleanPath(path), bytes).catch(() => null);
   return null;
@@ -251,7 +364,7 @@ async function openUsed(doc, path) {
   if (d) { focusDoc(d); return; }
   const text = await readUsed(doc, path);
   if (text == null) { toast(`Could not find ${path} next to ${doc.name}`, { bad: true }); return; }
-  if (doc.sample) openDocument({ name: P.baseName(path), text, sample: cleanPath(path).replace(/\.octo$/, '') });
+  if (doc.sample) openDocument({ name: P.baseName(path), text, sample: beside(doc.sample, path).replace(/\.octo$/, '') });
   else if (doc.ref && doc.ref.kind === 'path') openFile({ name: P.baseName(path), text, ref: { kind: 'path', path: beside(doc.ref.path, path) } });
   else openDocument({ name: P.baseName(path), text });
 }
@@ -287,15 +400,17 @@ function focusDoc(doc) {
 }
 
 async function openSample(id) {
+  id = sampleId(id);
   const open = [...docs.values()].find(d => d.sample === id && !d.dirty);
-  if (open) { focusDoc(open); return; }
+  if (open) { focusDoc(open); return open; }
   try {
     const res = await fetch(P.asset(`samples/${id}.octo`));
     if (!res.ok) throw new Error(`samples/${id}.octo is not there`);
     const text = await res.text();
-    openDocument({ name: id, text, sample: id });
+    const d = openDocument({ name: P.baseName(id), text, sample: id });
     track('Studio Sample', { sample: id });
-  } catch (e) { failed('Could not open the sample', e); }
+    return d;
+  } catch (e) { failed('Could not open the sample', e); return null; }
 }
 
 function newDocument(text = NEW_TEXT, name = 'untitled') {
@@ -312,6 +427,8 @@ async function closeDoc(doc, { ask = true } = {}) {
   }
   for (const k of ALL_KINDS) dock.remove(tabId(doc, k), { render: false });
   docs.delete(doc.id);
+  if (liveLink) liveLink.closed(doc);
+  queueMicrotask(projectChanged);
   doc.dispose();
   P.dropRef(doc.id);
   dock.render();
@@ -372,7 +489,7 @@ async function revert(doc = active) {
   try {
     let text = doc.savedText;
     if (doc.ref) text = await P.readRef(doc.ref);
-    else if (doc.sample) { const r = await fetch(P.asset(`samples/${doc.sample}.octo`)); if (r.ok) text = await r.text(); }
+    else if (doc.sample) { const r = await fetch(P.asset(`samples/${sampleId(doc.sample)}.octo`)); if (r.ok) text = await r.text(); }
     if (text == null) { toast('There is no saved version to go back to.'); return; }
     doc.savedText = text;
     doc.load(text);
@@ -404,7 +521,7 @@ function writeSession() {
   clearTimeout(sessionTimer);
   if (restoring) return;
   const list = [...docs.values()].map(d => ({ id: d.id, name: d.name, text: d.text, savedText: d.savedText, sample: d.sample, ref: d.ref ? d.packed || null : null }));
-  store.set('octo.session', JSON.stringify({ v: 1, seq, docs: list, dock: dock.save(), active: active && active.id }));
+  store.set('octo.session', JSON.stringify({ v: 1, seq, docs: list, dock: dock.save(), active: active && active.id, project }));
 }
 addEventListener('pagehide', writeSession);
 
@@ -413,10 +530,11 @@ async function restoreSession() {
   try { s = JSON.parse(store.get('octo.session') || 'null'); } catch { /* broken */ }
   if (!s || !Array.isArray(s.docs)) return false;
   seq = s.seq || 0;
+  project = s.project && s.project.samples ? samplesProject() : s.project && s.project.root ? { files: [], ...s.project } : null;
   for (const e of s.docs) {
     if (typeof e.text !== 'string' || !e.id) continue;
     const ref = await P.unpackRef(e.ref).catch(() => null);
-    const doc = new OctoDocument(host, { id: e.id, name: e.name || 'untitled', text: e.text, savedText: e.savedText ?? null, sample: e.sample || null, ref });
+    const doc = new OctoDocument(host, { id: e.id, name: e.name || 'untitled', text: e.text, savedText: e.savedText ?? null, sample: sampleId(e.sample) || null, ref });
     if (ref) doc.packed = e.ref;
     docs.set(doc.id, doc);
     seq = Math.max(seq, parseInt(e.id.slice(1), 10) || 0);
@@ -429,13 +547,14 @@ async function restoreSession() {
 
 // the first visit (or a studio from before tabs): the last sample, with its draft
 async function firstRun() {
-  const id = store.get('octo.sample') || 'village';
-  const draft = store.get('octo.draft.' + id);
+  const old = store.get('octo.sample');
+  const id = sampleId(old) || SAMPLE_INDEX.first || 'start/village';
+  const draft = old ? store.get('octo.draft.' + old) : null;
   try {
     const r = await fetch(P.asset(`samples/${id}.octo`));
     const text = r.ok ? await r.text() : null;
     if (text == null) throw new Error('missing');
-    openDocument({ name: id, text: draft || text, savedText: text, sample: id });
+    openDocument({ name: P.baseName(id), text: draft || text, savedText: text, sample: id });
   } catch { newDocument(); }
 }
 
@@ -446,25 +565,39 @@ function buildWelcome() {
   el.innerHTML = `
     <div class="welcome-card">
       <img class="welcome-logo" src="logo.svg" alt="">
-      <h1>Octo<b>Shaper</b></h1>
+      <h1>Octo<b>Shaper</b> Studio</h1>
       <p class="welcome-sub">Procedural 3D you can build as a graph and read as code.</p>
       <div class="welcome-actions">
         <button class="primary" data-w="new">New document</button>
         <button data-w="open">Open…</button>
+        <button data-w="tour">Take the tour</button>
       </div>
       <div class="welcome-cols">
-        <div><div class="welcome-k">Start from a sample</div><div class="welcome-samples"></div></div>
+        <div>
+          <div class="welcome-k">Start from a sample <button class="link" data-w="samples">Show all in the samples project</button></div>
+          <div class="welcome-groups"></div>
+        </div>
         <div><div class="welcome-k">Recent files</div><div class="welcome-recent"></div></div>
       </div>
       <p class="welcome-hint">Tip: drop .octo files anywhere to open them · <span class="kbd-palette"></span> finds any command</p>
     </div>`;
   el.querySelector('[data-w=new]').addEventListener('click', () => commands.run('new'));
   el.querySelector('[data-w=open]').addEventListener('click', () => commands.run('open'));
-  const samples = el.querySelector('.welcome-samples');
-  for (const [id, label] of SAMPLES) {
-    const b = h('button', 'welcome-sample', label);
-    b.addEventListener('click', () => openSample(id));
-    samples.append(b);
+  el.querySelector('[data-w=tour]').addEventListener('click', () => commands.run('tour'));
+  el.querySelector('[data-w=samples]').addEventListener('click', () => openSamples(SAMPLE_INDEX.first));
+  const groups = el.querySelector('.welcome-groups');
+  for (const g of SAMPLE_INDEX.groups) {
+    const row = h('div', 'welcome-group');
+    row.append(h('div', 'welcome-group-title', g.title));
+    const list = h('div', 'welcome-samples');
+    for (const x of g.samples) {
+      const b = h('button', 'welcome-sample', x.title);
+      b.title = x.about || '';
+      b.addEventListener('click', () => openSample(x.id));
+      list.append(b);
+    }
+    row.append(list);
+    groups.append(row);
   }
   const recentEl = el.querySelector('.welcome-recent');
   return {
@@ -503,6 +636,9 @@ commands.add(
   // File
   { id: 'new', label: 'New document', key: appKey('N'), run: () => { newDocument(); track('Studio New'); } },
   { id: 'open', label: 'Open…', key: 'Mod+O', run: open },
+  { id: 'openProject', label: 'Open project…', hidden: () => !P.desktop, run: pickProject },
+  { id: 'openSamples', label: 'Samples project', run: () => openSamples() },
+  { id: 'closeProject', label: () => project ? (project.samples ? 'Close the samples project' : `Close project ${project.name}`) : 'Close project', hidden: () => !P.desktop && !project, enabled: () => !!project, run: closeProject },
   { id: 'save', label: 'Save', key: 'Mod+S', enabled: has, run: () => save() },
   { id: 'saveAs', label: P.savesInPlace ? 'Save as…' : 'Download a copy…', key: 'Mod+Shift+S', enabled: has, run: () => save(active, { as: true }) },
   { id: 'saveAll', label: 'Save all', key: 'Mod+Alt+S', enabled: () => [...docs.values()].some(d => d.dirty), run: async () => { for (const d of docs.values()) if (d.dirty && !(await save(d))) return; } },
@@ -552,6 +688,7 @@ commands.add(
   { id: 'fitGraph', label: 'Fit graph', enabled: has, run: () => active.graphView.fit() },
   { id: 'fit3d', label: 'Fit 3D view', enabled: has, run: () => active.viewport.fit() },
   { id: 'resetLayout', label: 'Reset layout', enabled: () => docs.size > 0, run: () => { defaultLayout(); saveSession(); } },
+  { id: 'projectPanel', label: 'Project panel', key: 'Alt+0', checked: () => !!project && !projectHidden, run: toggleProjectPanel },
   { id: 'theme', label: 'Dark mode', checked: () => document.documentElement.dataset.theme === 'dark', run: toggleTheme },
   // Export
   { id: 'export', label: 'Export…', key: 'Mod+E', enabled: has, run: async () => { const m = await exportDialog(active); if (m) toast(m); } },
@@ -571,6 +708,7 @@ commands.add(
     try { await navigator.clipboard.writeText(agentLink.mcp); toast(`Copied ${agentLink.mcp}`); } catch { toast(agentLink.mcp); }
   } },
   // Help
+  { id: 'tour', label: 'Take the tour', run: () => startTour(1) },
   { id: 'shortcuts', label: 'Keyboard shortcuts', key: 'Mod+/', run: showShortcuts },
   { id: 'guide', label: 'OctoLang guide', run: () => { track('Studio Guide'); return showGuide(); } },
   { id: 'whatsNew', label: "What's new", run: showChanges },
@@ -581,20 +719,23 @@ commands.add(
 
 const MENUS = [
   { label: 'File', items: [
-    'new', 'open',
-    { label: 'Open sample', items: SAMPLES.map(([id, label]) => ({ label, run: () => openSample(id) })) },
+    'new', 'open', 'openProject',
+    { label: 'Open sample', items: [
+      'openSamples', '-',
+      ...SAMPLE_INDEX.groups.map(g => ({ label: g.title, items: g.samples.map(x => ({ label: x.title, run: () => openSample(x.id) })) })),
+    ] },
     { label: 'Open recent', items: async () => {
       const list = await P.recent.list();
       if (!list.length) return [{ label: 'No recent files', enabled: false }];
       return [...list.map(r => ({ label: r.name, hint: r.label, run: () => openRecent(r) })), '-', { label: 'Clear recent files', run: () => { P.recent.clear(); welcome.refresh(); menusChanged(); } }];
     } },
-    '-', 'save', 'saveAs', 'saveAll', 'revert', 'useFolder', '-', 'rename', 'duplicate', '-', 'close', 'closeOthers', 'closeAll',
+    '-', 'save', 'saveAs', 'saveAll', 'revert', 'useFolder', '-', 'rename', 'duplicate', '-', 'close', 'closeOthers', 'closeAll', 'closeProject',
   ] },
   { label: 'Edit', items: ['undo', 'redo', '-', 'copyCode', 'pasteNew', '-', 'addNode', 'draw', 'arrange', 'showOutput', '-', 'palette'] },
-  { label: 'View', items: ['viewGraph', 'viewCode', 'view3d', 'viewImage', 'viewDraw', '-', 'nextDoc', 'prevDoc', '-', 'fitGraph', 'fit3d', 'resetLayout', '-', 'environment', 'theme'] },
+  { label: 'View', items: ['projectPanel', '-', 'viewGraph', 'viewCode', 'view3d', 'viewImage', 'viewDraw', '-', 'nextDoc', 'prevDoc', '-', 'fitGraph', 'fit3d', 'resetLayout', '-', 'environment', 'theme'] },
   { label: 'Export', items: ['export', '-', 'exportGlb', 'exportGltf', 'exportPng', 'exportOcto', '-', 'exportSelected', 'exportAgain'] },
   { label: 'AI', hidden: () => !P.desktop, items: ['aiSettings', 'aiPause', 'aiCopy'] },
-  { label: 'Help', items: ['shortcuts', 'guide', '-', 'palette', '-', 'whatsNew', 'experimental', 'feedback', '-', 'about'] },
+  { label: 'Help', items: ['tour', 'shortcuts', 'guide', '-', 'palette', '-', 'whatsNew', ...(CHANNEL ? ['experimental'] : []), 'feedback', '-', 'about'] },
 ];
 const menubar = new MenuBar($('#menubar'), commands, MENUS);
 menubar.refresh();
@@ -752,20 +893,53 @@ if (CHANNEL) {
   channelBtn.addEventListener('click', () => showNotice());
 }
 
+// ---- the tour (web/tour.js): a first look, on the Hello sample ----
+
+let tour = null;
+async function startTour(from = 0) {
+  if (tour) return;
+  tour = new Tour({
+    open: async () => {
+      const d = await openSample('start/hello');
+      if (d) for (const k of KINDS) if (!dock.has(tabId(d, k))) placeTab(d, k, false);
+      return d || active;
+    },
+    doc: () => active,
+    // a document's panel, its tab brought to the front when another one hides it
+    show: (d, kind) => {
+      const panel = d.panels[kind];
+      if (panel.offsetParent === null && dock.has(tabId(d, kind))) dock.activate(tabId(d, kind));
+      return panel;
+    },
+    openSamples: () => openSamples(SAMPLE_INDEX.first),
+    keyLabel,
+    done: (how, step) => {
+      tour = null;
+      store.set('octo.tour', how === 'finished' ? 'done' : how === 'not now' ? 'later' : 'left');
+      track('Studio Tour', { how, step: String(step) });
+      // the first visit starts with the tour; the note about this early version comes after it
+      if (!store.get('octo.notice') && !P.desktop) showNotice();
+    },
+  });
+  if (from > 0) track('Studio Tour Start');
+  await tour.start(from);
+}
+
 function showNotice(first = false) {
   const body = h('div', 'notice');
   body.innerHTML = `
-    <p><b>OctoShaper Studio ${VERSION}</b> is an early, experimental version of OctoShaper Studio, a complete redesign of OctoShaper. It is free to use, and we are opening it up early to hear what you think.</p>
+    ${CHANNEL ? `<p><b>OctoShaper Studio ${VERSION}</b> is an early, ${CHANNEL} version of OctoShaper Studio, a rebuild of OctoShaper from scratch (a new product, numbered from 1.0, apart from OctoShaper Classic). It is free to use, and we are opening it up early to hear what you think.</p>
     <ul>
       <li><b>Things will change.</b> Nodes, the studio and the OctoLang file format may change between versions, and a file made now may need small fixes later.</li>
-      <li><b>Expect rough edges.</b> Some things are slow or unfinished, and you may find bugs.</li>
+      <li><b>Expect rough edges.</b> Some things are slow or unfinished, and you may find bugs.</li>` : `<p><b>OctoShaper Studio ${VERSION}</b> is a rebuild of OctoShaper from scratch (a new product, numbered from 1.0, apart from OctoShaper Classic). It is free to use.</p>
+    <ul>`}
       <li><b>Your files stay with you.</b> Nothing is uploaded. Open documents are kept in this browser between visits, so save the ones you care about to a file.</li>
       <li><b>What you export is yours</b>, to use for anything, commercially included.</li>
     </ul>
     <p>Found a bug, or made something? Tell us on the <a href="${FEEDBACK.forum}" target="_blank" rel="noopener">forum</a> or by <a href="${FEEDBACK.email}">email</a>.</p>
     <p class="notice-small">We count visits and which features are used (with umami: no cookies, nothing personal, never your files) to see what to work on next.</p>`;
   if (!tracking) body.querySelector('.notice-small').remove();
-  return modal({ title: first ? 'Welcome to OctoShaper Studio' : 'About this early version', body, buttons: [
+  return modal({ title: first ? 'Welcome to OctoShaper Studio' : CHANNEL ? 'About this early version' : 'About OctoShaper Studio', body, buttons: [
     { label: "What's new", value: 'changes' }, { spacer: true }, { label: first ? 'Start' : 'Close', value: true, primary: true },
   ] }).then(v => {
     store.set('octo.notice', VERSION);
@@ -854,13 +1028,16 @@ function docApi(get) {
     openAISettings: () => commands.run('aiSettings'),
     saveDraft: saveSession,
     // more of the studio, for tests
-    openSample, open: openFile, close: closeDoc, docs, dock, commands,
+    openSample, openSamples, startTour, open: openFile, close: closeDoc, docs, dock, commands,
   };
 }
 studio = docApi(() => active);
 studio.onChange = null;
 window.octoStudio = studio;
 agentLink = await connectAgent(studio, $('#agent'));
+projectPanel = new ProjectPanel($('#project'), { open: path => openInProject(path), close: closeProject, refresh: refreshProject });
+if (project && !project.engine && !project.samples) refreshProject(); else projectChanged();
+try { liveLink = await connectLink({ docs, toast, popup, project: () => project, openProject, closeProject, openInProject, projectFiles, projectChanged }, $('#link')); } catch (e) { console.warn('the live link is not available', e); }
 if (P.desktop) {
   try {
     native = await nativeMenu(commands, MENUS, { appItems: [{ label: 'About OctoShaper', run: showAbout }, '-', { label: 'AI Connection Settings…', run: () => commands.run('aiSettings') }] });
@@ -878,9 +1055,10 @@ addEventListener('error', e => onBug(e.error || e.message));
 addEventListener('unhandledrejection', e => onBug(e.reason));
 track('Studio Start', { edition: P.EDITION, returning: returning ? 'yes' : 'no', small: matchMedia('(max-width: 900px)').matches ? 'yes' : 'no', touch: matchMedia('(pointer: coarse)').matches ? 'yes' : 'no' });
 {
-  // a first visit gets the notice; a new version since the last visit gets a dot on the badge
+  // a first visit starts the tour (then the notice); a new version since the last visit gets a dot on the badge
   const seen = store.get('octo.seen');
-  if (!store.get('octo.notice') && !P.desktop) showNotice(true);
+  if (!store.get('octo.tour') && !returning) startTour(0);
+  else if (!store.get('octo.notice') && !P.desktop) showNotice(true);
   else if (seen && seen !== VERSION) { channelBtn.classList.add('fresh'); toast(`OctoShaper Studio was updated to ${VERSION}. Help ▸ What's new says what changed.`, { ms: 6000 }); }
   if (!seen) store.set('octo.seen', VERSION);
 }

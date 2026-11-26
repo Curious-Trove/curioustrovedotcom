@@ -1,6 +1,6 @@
 // Dialogs in the studio's own style (never the browser's alert/confirm, which block
 // the desktop app's webview): a modal card with a title, a body and buttons.
-import { keyRows } from './keys.js?v=e2bbaab254';
+import { keyRows } from './keys.js?v=d3fc32ef92';
 
 const h = (tag, cls, text) => {
   const e = document.createElement(tag);

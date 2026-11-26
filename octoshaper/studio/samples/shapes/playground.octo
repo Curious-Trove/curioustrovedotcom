@@ -1,0 +1,111 @@
+// A playground: every kind a shape can be drawn as, in one place. A shape is a box
+// with something drawn inside it, so a box becomes a wedge for the slide, a dome
+// for the climbing frame, a torus for the tyre swing, an arch for the bridge and
+// a tube for the tunnel. The swing ropes and the bunting are tube nodes: pipes
+// along a path, the bunting's cord sagging between its posts.
+// Try: drag deck to raise the tower (the slide follows), or swings for more seats.
+
+param deck = 3 in 1.5..6
+param swings = 3 in 1..6
+param sag = 0.9 in 0..2.5
+
+// the soft ground, in tiles of two colours
+mat = box(w: 34, h: 0.3, d: 26, y: -0.3)
+tiles = split(mat, axis: x, every: 2)
+squares = split(tiles, axis: z, every: 2)
+rubber = color(squares, ramp: [#e9735a, #f2a07a], at: abs(floor(x / 2) + floor(z / 2)) % 2, rough: 0.95)
+
+// the tower: four posts, a deck with bevelled edges, and a hipped roof on top
+corners = box(w: 4, h: deck + 3, d: 4, x: -9, z: -3)
+legs = split(corners, axis: x, count: 1, pattern: [1, 8, 1])
+posts = keep(legs, chance: level != 1)
+pairs = split(posts, axis: z, count: 1, pattern: [1, 8, 1])
+uprights = keep(pairs, chance: level != 1)
+post_paint = color(uprights, color: #f4efe6, rough: 0.6)
+platform = box(w: 4.4, h: 0.4, d: 4.4, x: -9, y: deck, z: -3)
+bevelled = shape(platform, as: box, bevel: 0.15)
+boards = color(bevelled, color: #c98a4b)
+canopy = box(w: 5, h: 1.8, d: 5, x: -9, y: deck + 3, z: -3)
+hipped = shape(canopy, as: roof, hip: 0.6)
+roof = color(hipped, color: #4f9be8, rough: 0.4)
+
+// the ladder: rungs repeated up the back, and the slide: a wedge down the front
+rung = box(w: 2, h: 0.15, d: 0.15, x: -9, y: 0.6, z: -5.4)
+rungs = repeat(rung, count: floor(deck / 0.6), axis: y, gap: 0.45)
+ladder = color(rungs, color: #ffd23f, metal: 0.4, rough: 0.3)
+chute = box(w: 1.8, h: deck, d: deck * 2.2, x: -9, z: -1 + deck * 1.1)
+ramp = shape(chute, as: wedge)
+slide = color(ramp, color: #ffd23f, rough: 0.25)
+
+// the swings: a beam on two A-frames, two ropes and a seat for each swing
+ends = line(count: 2, length: swings * 3 + 1, w: 0.3, h: 5.2, d: 0.3)
+ends_at = move(ends, x: 6, z: 0)
+legs_front = rotate(ends_at, x: 18)
+legs_back = rotate(ends_at, x: -18)
+beam = box(w: swings * 3 + 2, h: 0.35, d: 0.35, x: 6, y: 4.8, z: 0)
+steel = merge(legs_front, legs_back, beam)
+round_steel = shape(steel, as: cylinder, sides: 8)
+blue_steel = color(round_steel, color: #4f9be8, metal: 0.6, rough: 0.35)
+seats = line(count: swings, length: (swings - 1) * 3, w: 1.2, h: 0.12, d: 0.5)
+seats_at = move(seats, x: 6, y: 1.2)
+left_ropes = line(count: swings, length: (swings - 1) * 3, w: 0.06, h: 3.5, d: 0.06)
+left_at = move(left_ropes, x: 5.5, y: 1.3)
+right_at = move(left_ropes, x: 6.5, y: 1.3)
+all_ropes = merge(left_at, right_at)
+rope_look = color(all_ropes, color: #3b2f6e)
+seat_look = color(seats_at, color: #e9735a)
+
+// the tyre swing: a torus hung from its own post
+tyre_post = tube(path: [12 0 6, 12 5.5 6, 9 5.5 6], radius: 0.18, curve: round)
+tyre_rope = tube(path: [9 5.5 6, 9 2.1 6], radius: 0.05, sides: 5, curve: straight)
+tyre_box = box(w: 2, h: 0.5, d: 2, x: 9, y: 1.4, z: 6)
+tyre_ring = shape(tyre_box, as: torus, thickness: 0.35, sides: 20, rings: 10)
+tyre = color(tyre_ring, color: #2b2440, rough: 0.8)
+post_metal = merge(tyre_post, tyre_rope)
+tyre_post_look = color(post_metal, color: #3b2f6e, metal: 0.5)
+
+// the climbing dome, the tunnel and the little bridge
+dome_box = box(w: 5, h: 2.6, d: 5, x: 8, z: -7)
+dome = shape(dome_box, as: dome, sides: 10, rings: 4)
+dome_look = color(dome, color: #6ac48a, shading: flat, rough: 0.5)
+tunnel_box = box(w: 2.6, h: 5, d: 2.6, x: -2, y: 1.3, z: 8)
+lying = rotate(tunnel_box, x: 90)
+tunnel = shape(lying, as: tube, thickness: 0.25, sides: 16)
+tunnel_look = color(tunnel, color: #b48ae8, rough: 0.5)
+bridge_box = box(w: 6, h: 2.2, d: 1.6, x: -12, z: 8)
+arch = shape(bridge_box, as: arch, opening: 0.7, sides: 12)
+bridge = color(arch, color: #6ac48a)
+
+// the sandpit: a sand tray, castles of cones and pyramids, and a ball
+pit = box(w: 7, h: 0.5, d: 5, x: -12, z: 1)
+rim = shape(pit, as: box, bevel: 0.1)
+sand_tray = color(rim, color: #f2d79b, rough: 1)
+towers = line(count: 3, length: 3, w: 0.8, h: 1.1, d: 0.8)
+towers_at = move(towers, x: -12, y: 0.5, z: 1.5)
+cones = shape(towers_at, as: cone, sides: 8)
+heap = box(w: 1.4, h: 0.9, d: 1.4, x: -10, y: 0.5, z: -0.2)
+pyramid = shape(heap, as: pyramid)
+sand_toys = merge(cones, pyramid)
+sand = color(sand_toys, color: #e8c47a, rough: 1)
+ball_box = box(w: 0.9, h: 0.9, d: 0.9, x: -14, y: 0.5, z: -0.3)
+ball = shape(ball_box, as: sphere, sides: 16, rings: 10)
+ball_look = color(ball, color: #4f9be8, rough: 0.3)
+
+// a bench: a cylinder log on two blocks
+log_box = box(w: 0.7, h: 4, d: 0.7, x: 2, y: -1.65, z: -10)
+log_lying = rotate(log_box, z: 90)
+log = shape(log_lying, as: cylinder, sides: 10)
+log_look = color(log, color: #a0673a)
+
+// bunting: a cord sagging between posts, with flags (cards) along it
+param poles = [-16 0 12, -6 0 12.5, 4 0 12, 14 0 12.5]
+masts = along(path: poles, mode: each, w: 0.25, h: 5, d: 0.25)
+mast_look = color(masts, color: #f4efe6)
+cord = tube(path: [-16 5 12, -6 5 12.5, 4 5 12, 14 5 12.5], radius: 0.04, sides: 5, curve: straight, sag: sag)
+cord_look = color(cord, color: #3b2f6e)
+flag_spots = along(path: [-16 0 12, -6 0 12.5, 4 0 12, 14 0 12.5], count: 22, curve: straight, w: 0.8, h: 0.8, d: 0.05)
+flags_up = move(flag_spots, y: 4.1 - sag * sin(t * pi * 3) * sin(t * pi * 3))
+flag_cards = shape(flags_up, as: card)
+flags = color(flag_cards, ramp: [#e9735a, #ffd23f, #4f9be8], at: (i % 3) / 2)
+
+out = output(rubber, post_paint, boards, roof, ladder, slide, blue_steel, rope_look, seat_look, tyre, tyre_post_look, dome_look, tunnel_look, bridge, sand_tray, sand, ball_look, log_look, mast_look, cord_look, flags)

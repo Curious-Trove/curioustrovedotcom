@@ -166,6 +166,7 @@ export class Dock {
       if (p) p.hidden = t !== tab;
       this.tabEls.get(t)?.classList.toggle('on', t === tab);
     }
+    this.showHead(g);
     if (focus) {
       this.focus = tab;
       for (const el of this.root.querySelectorAll('.dock-group')) el.classList.toggle('focused', el.dataset.group === g.id);
@@ -232,11 +233,15 @@ export class Dock {
   groupEl(g) {
     const el = h('div', 'dock-group');
     el.dataset.group = g.id;
+    // one bar a group, as in Blender: its tabs, then the bar of the tab in front (its panel's head)
+    const bar = h('div', 'dock-bar');
     const strip = h('div', 'tabs');
     strip.setAttribute('role', 'tablist');
     for (const t of g.tabs) strip.append(this.tabEl(g, t));
-    // a double click on the empty part of a strip: the host decides (a new document)
-    strip.addEventListener('dblclick', e => { if (e.target === strip && this.host.stripDblClick) this.host.stripDblClick(g.id); });
+    const slot = h('div', 'dock-head');
+    bar.append(strip, slot);
+    // a double click on the empty part of a bar: the host decides (a new document)
+    bar.addEventListener('dblclick', e => { if ((e.target === strip || e.target === bar) && this.host.stripDblClick) this.host.stripDblClick(g.id); });
     const body = h('div', 'dock-body');
     for (const t of g.tabs) {
       const p = this.host.panel(t);
@@ -244,8 +249,17 @@ export class Dock {
       p.hidden = t !== g.active;
       body.append(p);
     }
-    el.append(strip, body);
+    el.append(bar, body);
+    this.showHead(g, slot);
     return el;
+  }
+
+  // a panel's head (p.head, when it has one) moves into its group's bar while its tab is in front
+  showHead(g, slot = this.root.querySelector(`.dock-group[data-group="${g.id}"] > .dock-bar > .dock-head`)) {
+    if (!slot) return;
+    const p = g.active ? this.host.panel(g.active) : null;
+    const head = p && p.head;
+    if (head) { if (head.parentElement !== slot) slot.replaceChildren(head); } else slot.replaceChildren();
   }
 
   tabEl(g, tab) {
@@ -366,7 +380,7 @@ export class Dock {
     const groupEl = under.closest('.dock-group');
     if (!groupEl) return null;
     const gid = groupEl.dataset.group;
-    const strip = under.closest('.tabs');
+    const strip = under.closest('.tabs') || (under.closest('.dock-bar') && groupEl.querySelector('.tabs'));
     if (strip) {
       const tabs = [...strip.querySelectorAll('.tab')];
       let index = tabs.length;

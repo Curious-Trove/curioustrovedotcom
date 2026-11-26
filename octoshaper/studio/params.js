@@ -2,7 +2,7 @@
 // tools (the `tool` lines), which edit params with handles in the 3D view. In the
 // graph panel each param can also be renamed, given a range or removed, and tools
 // can be added and removed.
-import { popup } from './menu.js?v=e2bbaab254';
+import { popup } from './menu.js?v=d3fc32ef92';
 
 const h = (tag, cls, text) => {
   const e = document.createElement(tag);

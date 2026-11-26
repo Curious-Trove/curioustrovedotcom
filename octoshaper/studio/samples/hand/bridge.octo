@@ -1,0 +1,99 @@
+// A rope bridge over a gorge, shaped with handles in the 3D view. Every kind of
+// tool is here: drag the arrow on the far cliff to widen the gorge (drag), the
+// handle under the bridge to let it hang lower (drag, down), the trail's points
+// to lay the path to the bridge (spline; drag the small handle between two to add
+// one), the camp's arrows to move the campfire (point), the ring around it for
+// the circle of stones (radius), and the sides of the wood (bounds), which fills
+// with trees. Press Tools in the 3D view to see every handle at once.
+
+param gap = 14 in 6..30
+param dip = 1.6 in 0..5
+param trail = [-27 0 8, -20 0 1, -13 0 5, -7.5 0 0]
+param camp = -18 0 -6 in -28..-8
+param ring = 2.2 in 1..4
+param wood = bounds [9 0 -9, 24 0 9] in 4..30
+
+tool span = drag(gap, axis: x, at: 0 0 -10, scale: 0.5)
+tool hang = drag(dip, axis: y, at: 0 -1 0, scale: -1)
+tool path = spline(trail, curve: round)
+tool fire = point(camp)
+tool stones = radius(ring, at: camp)
+tool trees = bounds(wood)
+
+// images: rock in layers, and grass
+layers = noise(as: ridged, scale: 3, detail: 4, seed: 2)
+streaked = blur(layers, as: streak, angle: 0, radius: 0.05)
+rock_rgb = colorize(streaked, ramp: [#5a4a52, #8a7a72, #c4b49c])
+blades = noise(as: grain, scale: 6, detail: 2)
+grass_rgb = colorize(blades, ramp: [#4f8a35, #7fb04a])
+
+// the two cliffs, their tops grass and their faces rough rock, and the river below
+left = box(w: 22, h: 10, d: 24, x: -gap / 2 - 11, y: -10)
+right = box(w: 22, h: 10, d: 24, x: gap / 2 + 11, y: -10)
+cliffs = merge(left, right)
+faces = face(cliffs, side: sides, depth: 0.6)
+cracked = split(faces, axis: y, count: 4)
+rough = displace(cracked, by: noise(x * 0.4, y * 0.6, z * 0.4) * 0.8, detail: 0.6)
+rock = color(rough, texture: rock_rgb, map: world, scale: 8)
+tops = face(cliffs, side: top, depth: 0.4)
+sunk = move(tops, y: -0.4)
+turf = color(sunk, texture: grass_rgb, map: world, scale: 5)
+bed = box(w: gap + 2, h: 0.5, d: 24, y: -9.5)
+river = color(bed, color: #3f8fc4, material: water)
+
+// the bridge: planks that hang in a curve, two ropes each side, posts at both ends
+planks = line(count: floor(gap * 1.6), length: gap, w: 0.45, h: 0.12, d: 2)
+hanging = move(planks, y: -dip * sin(t * pi), z: 0)
+loose = jitter(hanging, move: 0.03, turn: 4, scale: 0.05, seed: 2)
+deck = color(loose, color: #a0673a, vary: 0.25)
+rope_low = tube(path: [-0.5 0.1 1.05, 0.5 0.1 1.05], radius: 0.05, sides: 5, curve: straight, sag: dip)
+rope_high = tube(path: [-0.5 1.1 1.05, 0.5 1.1 1.05], radius: 0.05, sides: 5, curve: straight, sag: dip * 0.8)
+ropes_near = merge(rope_low, rope_high)
+ropes_far = move(ropes_near, z: -2.1)
+ropes = merge(ropes_near, ropes_far)
+ropes_wide = scale(ropes, x: gap + 2, around: all, from: center)
+rope_look = color(ropes_wide, color: #c4a26a)
+ends = line(count: 2, length: gap + 2, w: 0.3, h: 1.6, d: 0.3)
+posts_near = move(ends, z: 1.05)
+posts_far = move(ends, z: -1.05)
+posts = merge(posts_near, posts_far)
+round_posts = shape(posts, as: cylinder, sides: 8)
+post_look = color(round_posts, color: #6b4a2e)
+
+// the trail to the bridge: packed earth swept along the spline
+strip = outline(as: rect, w: 2.4, d: 0.12)
+path_strip = sweep(strip, path: trail, curve: round)
+path_up = move(path_strip, y: 0.02)
+earth = color(path_up, color: #c49a62, rough: 1)
+
+// the camp: a tent, a fire and a ring of stones around it
+tent_box = box(w: 3, h: 2.2, d: 3.4, x: camp.x - 4, y: camp.y, z: camp.z - 1)
+tent = shape(tent_box, as: roof)
+canvas = color(tent, color: #e9735a, rough: 0.9)
+fire_box = box(w: 0.9, h: 1.1, d: 0.9, x: camp.x, y: camp.y, z: camp.z)
+flame = shape(fire_box, as: cone, sides: 6)
+fire = color(flame, color: #ffb347, material: glow, emit: 3)
+pebbles = circle(count: floor(ring * 6), radius: ring, w: 0.6, h: 0.4, d: 0.5)
+pebbles_at = move(pebbles, x: camp.x, y: camp.y, z: camp.z)
+round_stones = smooth(pebbles_at, steps: 1)
+stone_look = color(round_stones, color: #8a8590, vary: 0.2)
+
+// a patch of flowers: grid cells inside an area drawn by points (fill), some kept
+patch = fill(path: [-27 0 -10, -21 0 -11, -22 0 -3, -27 0 -2], cell: 0.8, h: 0.05, curve: smooth)
+picked = keep(patch, chance: 0.45, seed: 3)
+buds = size(picked, w: 0.35, h: 0.35, d: 0.35)
+risen = move(buds, y: 0.2)
+blooms = shape(risen, as: sphere, sides: 6, rings: 4)
+flowers = color(blooms, ramp: [#ffd23f, #f4efe6, #e9735a, #b48ae8], at: rand())
+
+// the wood: pines scattered inside the bounds
+ground = box(w: wood.w, h: 0.1, d: wood.d, x: wood.x, y: wood.y0, z: wood.z)
+spots = scatter(ground, count: floor(wood.w * wood.d / 14), size: 1, gap: 2.4, seed: 5)
+trunks = size(spots, w: 0.4, h: rand(1, 1.6), d: 0.4)
+bark = color(trunks, color: #6b4a2e)
+crowns = size(spots, w: rand(2, 3), h: rand(4, 6.5), d: rand(2, 3))
+raised = move(crowns, y: 1)
+cones = shape(raised, as: cone, sides: 7, flare: 0.6)
+needles = color(cones, color: #2f6b3a, vary: 0.25, shading: flat)
+
+out = output(rock, turf, river, deck, rope_look, post_look, earth, canvas, fire, stone_look, flowers, bark, needles)

@@ -4,7 +4,7 @@
 //
 // Events say what kind of thing was done, never what it was done to: no file names, no
 // code, no text a person typed. A sample's id and an export's format are fine.
-import { VERSION } from './version.js?v=e2bbaab254';
+import { VERSION } from './version.js?v=d3fc32ef92';
 
 const meta = name => { const m = document.querySelector(`meta[name="${name}"]`); return m ? m.content : ''; };
 const site = window.__TAURI__ ? '' : meta('octo-umami');

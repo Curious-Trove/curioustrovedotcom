@@ -2,7 +2,7 @@
 // A command is { id, label, run, key?, enabled?(), checked?(), hidden?() }. A menu
 // item is a command id, '-' for a separator, or { label, items: () => [...] } for a
 // submenu whose items are { label, run, hint?, enabled? } or command ids.
-import { mac } from './platform.js?v=e2bbaab254';
+import { mac } from './platform.js?v=d3fc32ef92';
 
 const h = (tag, cls, text) => {
   const e = document.createElement(tag);

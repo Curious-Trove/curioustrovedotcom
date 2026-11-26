@@ -1,4 +1,4 @@
-// The octolang core in the browser: a thin wrapper over octo.wasm's flat exports.
+// The OctoShaper core in the browser: a thin wrapper over octo.wasm's flat exports.
 
 const enc = new TextEncoder(), dec = new TextDecoder();
 

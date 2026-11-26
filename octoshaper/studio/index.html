@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="octo-root" content="./">
-<meta name="octo-version" content="2.0.0-experimental.1">
-<meta name="octo-build" content="d1069f8, 2026-11-12">
+<meta name="octo-version" content="1.0.0">
+<meta name="octo-build" content="469f737, 2026-11-18">
 <meta name="octo-umami" content="6f9f2b9b-4c22-45eb-adf7-b4a9e27facfd">
 <meta name="octo-umami-domains" content="curioustrove.com">
 <title>OctoShaper Studio</title>
@@ -14,9 +14,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=e2bbaab254">
+<link rel="stylesheet" href="style.css?v=d3fc32ef92">
 <script>try { const t = localStorage.getItem('octo.theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
-<script src="boot.js?v=e2bbaab254"></script>
+<script src="boot.js?v=d3fc32ef92"></script>
 </head>
 <body>
 <div id="backdrop" aria-hidden="true"></div>
@@ -29,7 +29,7 @@
 <header class="top">
   <div class="brand">
     <img class="logo" src="logo.svg" alt="">
-    <span class="word">Octo<b>Shaper</b></span>
+    <span class="word">Octo<b>Shaper</b> <span class="sub">Studio</span></span>
     <button id="channel" class="channel" hidden title="This is an early version: what to expect">Experimental</button>
   </div>
   <nav class="menubar" id="menubar" aria-label="Menu"></nav>
@@ -39,18 +39,20 @@
       <button id="redo" class="small" title="Redo (Shift+Cmd/Ctrl+Z)" disabled>Redo</button>
     </span>
     <button id="agent" class="agent" hidden title=""><i></i><span>AI</span></button>
+    <button id="link" class="agent link" hidden title=""><i></i><span>Engines</span></button>
     <button id="export-btn" class="primary" title="Export as glTF, a picture or code">Export</button>
     <button id="theme" class="icon" title="Light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   </div>
 </header>
 
 <main class="studio">
+  <aside class="project-panel" id="project" hidden aria-label="Project"></aside>
   <div class="dock" id="dock"></div>
 </main>
 
 <div class="toast-global" id="toast" role="status" aria-live="polite"></div>
 <div class="drop-hint" aria-hidden="true"><span>Drop .octo files to open them</span></div>
 
-<script type="module" src="app.js?v=e2bbaab254" onerror="window.octoBoot &amp;&amp; octoBoot.fail('A file of the studio did not load (app.js).')"></script>
+<script type="module" src="app.js?v=d3fc32ef92" onerror="window.octoBoot &amp;&amp; octoBoot.fail('A file of the studio did not load (app.js).')"></script>
 </body>
 </html>

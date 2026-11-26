@@ -1,0 +1,54 @@
+{
+  "name": "Samples",
+  "about": "One sample for each thing OctoShaper Studio does, in order: start at the top. Edit them freely; Save as keeps your own copy.",
+  "first": "start/village",
+  "groups": [
+    {
+      "dir": "start",
+      "title": "Getting started",
+      "samples": [
+        { "id": "start/hello", "title": "Hello, box", "about": "Six nodes: a box cut into floors, each turned a little more" },
+        { "id": "start/village", "title": "Village", "about": "A grid of lots, houses and gardens picked by noise, images made in the graph" }
+      ]
+    },
+    {
+      "dir": "shapes",
+      "title": "Shapes and geometry",
+      "samples": [
+        { "id": "shapes/playground", "title": "Playground", "about": "Every kind of shape: wedge, dome, torus, arch, tube and more; tubes along paths" },
+        { "id": "shapes/plaza", "title": "Plaza", "about": "Custom geometry from 2D outlines: cut and fused, revolved, swept, morphed, lofted" },
+        { "id": "shapes/castle", "title": "Castle", "about": "Towers on a ring and a curtain wall from an outline, with battlements" },
+        { "id": "shapes/tower", "title": "Tower", "about": "A twisting glass tower: splits, faces, glass, glow and worn concrete" }
+      ]
+    },
+    {
+      "dir": "nature",
+      "title": "Instancing, growth and decay",
+      "samples": [
+        { "id": "nature/forest", "title": "Forest", "about": "One pine copied onto hundreds of points: instancing, scatter, jitter" },
+        { "id": "nature/tree", "title": "Tree", "about": "Branches that split as they grow, covered in leaf cards" },
+        { "id": "nature/overgrown", "title": "Overgrown", "about": "Ivy that climbs, moss that spreads, signs stuck on the walls" },
+        { "id": "nature/ruin", "title": "Ruin", "about": "Detail in the mesh: chips, worn edges, dirt, bends and displacement" }
+      ]
+    },
+    {
+      "dir": "images",
+      "title": "Images and materials",
+      "samples": [
+        { "id": "images/lighthouse", "title": "Lighthouse", "about": "Textures with no unwrapping, a curve for the profile, glass and a glowing lamp" },
+        { "id": "images/island", "title": "Island", "about": "One grey image shapes the land, picks the terraces and places the trees" },
+        { "id": "images/market", "title": "Night market", "about": "Words as images, a PNG picture, toon and unlit materials, paint by hand" },
+        { "id": "images/poster", "title": "Poster", "about": "An image graph on its own: the market's poster, saved as a PNG" }
+      ]
+    },
+    {
+      "dir": "hand",
+      "title": "Tools and hand work",
+      "samples": [
+        { "id": "hand/bridge", "title": "Rope bridge", "about": "Handles in the 3D view: a spline, a drag, a radius, a point and bounds" },
+        { "id": "hand/terrace", "title": "Terrace", "about": "Pieces from other files (use), shapes edited by hand, lamps placed with a brush" },
+        { "id": "hand/diorama", "title": "Diorama", "about": "Blocks stamped by hand and tiles painted pixel by pixel" }
+      ]
+    }
+  ]
+}

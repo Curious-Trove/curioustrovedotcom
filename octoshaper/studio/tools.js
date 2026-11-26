@@ -139,7 +139,7 @@ for (const t of TOOLS) {
   if (t.name !== 'new_document') t.inputSchema.properties.document = docArg;
 }
 
-export const INSTRUCTIONS = `You are working in an OctoShaper studio window that a person has open: a procedural 3D graph that is also OctoLang code, one line per node (name = type(inputs, setting: value)). The code is the file. A window can have several documents open as tabs; tools use the one the person is using unless you name another with document.
+export const INSTRUCTIONS = `You are working in an OctoShaper Studio window that a person has open: a procedural 3D graph that is also OctoLang code, one line per node (name = type(inputs, setting: value)). The code is the file. A window can have several documents open as tabs; tools use the one the person is using unless you name another with document.
 A good loop: catalogue once, get_graph, then change things with set_code (find and replace is cheapest) or edit, look with render, compare options with variants, ask find_at which node made something you see, check the cost with stats after adding detail, and repeat. Pass base_version so you never overwrite what the person just did. Every change you make is one step in the person's undo, and they see it live.
 Keep the code readable for a person: short names, a comment over each group of lines, params for the numbers worth tuning.
 Saving is the person's. Use save only when they ask.`;

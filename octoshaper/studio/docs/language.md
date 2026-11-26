@@ -1,4 +1,4 @@
-# octolang: the language
+# OctoLang: the language
 
 An octolang file is a graph written down. Every line makes one node.
 
